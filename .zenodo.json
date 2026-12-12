@@ -1,0 +1,36 @@
+{
+  "title": "Individual Betti numbers in codimension five",
+  "version": "1.0.0",
+  "publication_date": "2026-12-13",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "For a nonzero finite-length graded module over a standard polynomial ring in five variables over an arbitrary field, the third differential in the minimal free resolution has rank at least four, and the second and third Betti numbers are at least nine. The second Betti number is at least ten for cyclic modules and for presentations with one generator degree and one first-relation degree. The latter bound persists under small relative perturbations at fixed generator number. Duality gives the reversed criteria, and pure resolutions satisfy all six individual Buchsbaum–Eisenbud–Horrocks bounds. Comparing sections of the exterior square of the middle syzygy bundle gives coefficientwise Hilbert series inequalities, including a determinant reflection in rank four. A Koszul homology comparison gives the binomial lower bound for the second Betti number of Artinian almost complete intersections in regular local rings of every dimension at least two.",
+  "keywords": [
+    "Buchsbaum–Eisenbud–Horrocks conjecture",
+    "Betti numbers",
+    "graded free resolutions",
+    "syzygy bundles",
+    "almost complete intersections",
+    "Boij–Söderberg theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/codimension-five-beh-betti-bounds-all-characteristics",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
+}
