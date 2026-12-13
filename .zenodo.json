@@ -1,6 +1,6 @@
 {
   "title": "Individual Betti numbers in codimension five",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "publication_date": "2026-12-13",
   "upload_type": "publication",
   "publication_type": "preprint",
@@ -16,14 +16,16 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "For a nonzero finite-length graded module over a standard polynomial ring in five variables over an arbitrary field, the third differential in the minimal free resolution has rank at least four, and the second and third Betti numbers are at least nine. The second Betti number is at least ten for cyclic modules and for presentations with one generator degree and one first-relation degree. The latter bound persists under small relative perturbations at fixed generator number. Duality gives the reversed criteria, and pure resolutions satisfy all six individual Buchsbaum–Eisenbud–Horrocks bounds. Comparing sections of the exterior square of the middle syzygy bundle gives coefficientwise Hilbert series inequalities, including a determinant reflection in rank four. A Koszul homology comparison gives the binomial lower bound for the second Betti number of Artinian almost complete intersections in regular local rings of every dimension at least two.",
+  "description": "For a nonzero finite-length graded module over a polynomial ring in five variables, the second Betti number is at least ten for at most two generators over every field and for at most three generators in characteristic different from two, with arbitrary shifts and type. Duality gives the third Betti bound under the corresponding type hypotheses. In every characteristic the third differential has rank at least four, both middle Betti numbers are at least nine, and their sum is at least nineteen if the generator number or type is at most four. Thus equality of the middle totals in this range implies all six individual Buchsbaum-Eisenbud-Horrocks bounds. A coefficientwise estimate for the middle cohomology of the exterior square of the syzygy bundle gives a rank-four length identity, alongside graded doubling and determinant reflection. On projective four-space a vector bundle with isolated nonzero second intermediate cohomology has rank at least four. Multiplicative duality on a width-four Buchsbaum-Rim cover compares the loss in two symmetric powers via a quotient of a symmetric cube. Over the local ring at the origin, without a grading, the symmetric square has length at most the module length for two rows, strictly less than seven fifths of it for three rows and strictly less than eleven sixths for four rows at width five. For three rows the exterior square has length at most three fifths of the module length. In every characteristic the second Betti bound holds for three generators if the fourth differential has rank at most six or some row combination spans the cotangent space, and for four generators if the fourth differential has rank at most five. Common generator and first-relation degrees suffice at every generator count, and the bound persists under small relative perturbations at fixed generator count. Pure resolutions satisfy all six individual bounds. A separate length argument proves the binomial lower bound for the second Betti number of Artinian almost complete intersections in regular local rings of dimension at least two, including mixed characteristic.",
   "keywords": [
-    "Buchsbaum–Eisenbud–Horrocks conjecture",
+    "Buchsbaum-Eisenbud-Horrocks conjecture",
     "Betti numbers",
     "graded free resolutions",
     "syzygy bundles",
+    "Buchsbaum-Rim complexes",
+    "symmetric powers",
     "almost complete intersections",
-    "Boij–Söderberg theory"
+    "Boij-Soderberg theory"
   ],
   "related_identifiers": [
     {

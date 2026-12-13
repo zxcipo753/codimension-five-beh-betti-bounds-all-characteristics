@@ -44,6 +44,14 @@
 \newcommand{\atd}[2]{#1\mathord{\scriptstyle @}#2}
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \newcommand{\preprint}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\GB}{\mathcal G}
+\newcommand{\Pow}[2]{\mathsf S_{#1}(#2)}
+\newcommand{\coh}{\chi_{\mathrm{int}}}
+\newcommand{\dd}{\mathfrak n}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TT}{\mathcal T}
+\DeclareMathOperator{\Ann}{ann}
+
 \newcommand{\hs}{\mathsf h}
 
 \title{Individual Betti numbers in codimension five}
@@ -54,53 +62,92 @@
 \maketitle
 
 \begin{abstract}
-For a nonzero finite-length graded module over a standard polynomial ring in five
-variables over any field, we prove that the third differential has rank at
-least four and that the second and third Betti numbers are at least nine.
-The second Betti number is at least ten for cyclic modules and for modules
-whose generators have one degree and whose first relations have one
-degree. The latter conclusion persists under small relative changes of
-these degrees at fixed generator number. In particular all the individual
-Buchsbaum--Eisenbud--Horrocks bounds hold for pure resolutions in
-codimension five. The proof compares the sections of the exterior square
-of the middle syzygy bundle from the two ends of a resolution. In rank
-four the wedge pairing bounds a reflected sum of pairs of shifts in
-terms of the first relations and the Hilbert function. A separate length comparison gives
-the second Betti bound for Artinian almost complete intersections in
-regular local rings of dimension at least two.
+Let \(M\) be a nonzero graded module of finite length over a polynomial
+ring in five variables over a field. We prove the second
+Buchsbaum--Eisenbud--Horrocks bound \(\beta_2(M)\ge10\) for at most
+two generators in every characteristic and for at most three generators
+in characteristic different from two. There is no restriction on the
+degrees or the type. The dual bounds hold at the other end. In every
+characteristic \(\beta_2,\beta_3\ge9\), and their sum is at least
+nineteen if either end has rank at most four. The proof counts a kernel
+of symmetric squares in the middle cohomology of an exterior square,
+then compares multiplication maps on a Buchsbaum--Rim cover by cubic
+duality. A separate argument gives the second bound for any number of
+generators when the generators and first relations each have a common
+degree, and for nearby degrees. In particular pure resolutions satisfy
+all six bounds. We also prove the second bound for Artinian almost
+complete intersections in regular local rings of dimension at least two.
 \end{abstract}
 
 \section{Introduction}
 
-In dimension five the Buchsbaum--Eisenbud--Horrocks conjecture
-\cite{BE,Hartshorne,CEproblems} predicts that the Koszul ranks
-\((1,5,10,10,5,1)\) bound the individual Betti numbers of every
-nonzero finite-length module over a regular local ring from below.
-Only the middle bounds are in doubt. Consider the symmetric list
+The Buchsbaum--Eisenbud--Horrocks conjecture
+\cite{BE,Hartshorne,CEproblems} predicts that the individual Betti
+numbers of a nonzero finite-length module over a regular local ring
+of dimension five dominate
 \[
-                         (2,7,9,9,7,2).
+                         (1,5,10,10,5,1).
 \]
-Its sum is 36. Both presentations meet the determinantal height bound numerically, and its differential ranks are \((2,5,4,5,2)\).
-It even occurs on a rational pure ray with integral entries. Which constraints on the differentials are invisible in these numbers?
+The two middle positions present the difficulty. Consider the list
+\((2,7,9,9,7,2)\). Its sum is \(36\), its differential ranks
+\((2,5,4,5,2)\) meet the determinantal height bounds at both ends,
+and it occurs on a rational pure ray with integral entries.
+Even retaining all degrees leaves a substantial problem. The formal
+table of length \(368\) in Section~\ref{sec:tables} has these totals,
+admits a positive pure decomposition and passes both graded tests
+\eqref{eq:double} and \eqref{eq:reflect} below.
 
-Such a resolution would produce a rank-four bundle on projective
-four-space. Comparing the sections of its exterior square from the
-two ends of the resolution recovers information about the Hilbert
-function. The wedge pairing gives a further comparison at a single
-end, provided we keep the internal degrees.
+We will exclude this table over every field. In fact, the first three
+numbers \(2,7,9\) alone are impossible. The key is to use the relations
+among the columns twice. A class lost on mapping alternating
+cohomology into tensor cohomology reappears in a quotient of sections.
+Keeping that quotient gives a lower bound in the middle cohomological
+degree even in characteristic two.
 
 \subsection{Results}
-Let \(k\) be an arbitrary field, \(S=k[x_1,\ldots,x_5]\) with
-\(\deg x_i=1\), and \(M\ne0\) a finitely generated graded \(S\)-module
-of finite length \(L=\dim_k M\). Write
+Let \(S=k[x_1,\ldots,x_5]\), with \(\deg x_i=1\) over an arbitrary
+field \(k\), and put \(\mm=(x_1,\ldots,x_5)\).
+Let \(M\ne0\) be a graded \(S\)-module of finite length
+\(L=\ell M=\dim_k M\). Write
 \[
  F_i=\bigoplus_j S(-j)^{\beta_{i,j}},\qquad
  \beta_i=\beta_i(M)=\rank F_i,\qquad
  r_i=\rank(d_i:F_i\longrightarrow F_{i-1})
 \]
-for its minimal graded free resolution. Set \(p=\beta_0\) and
-\(M'=\Ext^5_S(M,S)\). A shift of degree \(j\) means a summand
-\(S(-j)\). The field may have characteristic two.
+for its minimal graded free resolution. Put \(p=\beta_0\),
+\(t=\beta_5\) and \(M'=\Ext^5_S(M,S)\). Thus \(t\) is the type,
+the dimension of the socle, and \(M'\) interchanges the roles of
+\(p\) and \(t\). A shift of degree \(j\) means a summand \(S(-j)\).
+The \emph{width} of a presentation is the number of columns minus
+the number of rows. For \(d_1\) this is \(r_2\).
+
+\begin{theorem}\label{th:ends}
+With arbitrary shifts the following statements hold.
+\begin{enumerate}
+\item Over every field,
+\[
+ p\le2\ \Longrightarrow\ \beta_2\ge10,\qquad
+ t\le2\ \Longrightarrow\ \beta_3\ge10.
+\]
+\item If \(\chark k\ne2\), including characteristic zero, then
+\[
+ p\le3\ \Longrightarrow\ \beta_2\ge10,\qquad
+ t\le3\ \Longrightarrow\ \beta_3\ge10.
+\]
+\item Over every field,
+\[
+ \min(p,t)\le4\ \Longrightarrow\ \beta_2+\beta_3\ge19.
+\]
+\end{enumerate}
+In particular all six individual bounds hold if \(\max(p,t)\le3\)
+and \(\chark k\ne2\), or if \(\min(p,t)\le4\) and
+\(\beta_2=\beta_3\) in any characteristic.
+\end{theorem}
+
+The last case includes palindromic Betti totals, in particular modules
+self-dual up to twist. Each of the first two implications at the
+generating end is independent of the type. The bound on the third
+Betti number uses the condition at the opposite end.
 
 \begin{theorem}\label{th:main}
 One has
@@ -109,17 +156,25 @@ One has
 \]
 If \(\beta_2<10\), then necessarily
 \[
- (\beta_0,\beta_1,\beta_2)=(p,p+5,9),\qquad p\ge2,\qquad
+ (\beta_0,\beta_1,\beta_2)=(p,p+5,9),\qquad
  (r_2,r_3)=(5,4).
 \]
+Here \(p\ge4\) if \(\chark k\ne2\) and \(p\ge3\) if \(\chark k=2\).
+At \(p=3\) one must have \(r_4=\beta_4-t\ge7\), and the linear
+parts of the entries of every row combination of \(d_1\) span at most
+four dimensions in \(\mm/\mm^2\), even after extending the field.
+At \(p=4\) one must have \(r_4\ge6\).
 At least one of \(F_0,F_1\) has more than one shift degree. In fact
 the presentation lies outside the neighborhood in
 Theorem~\ref{th:common}. If \(\beta_3<10\), the same assertions apply
 to \(M'\), with the resolution reversed and the shifts negated.
 \end{theorem}
 
-The cyclic assertion uses a separate argument which works in mixed
-characteristic as well.
+Thus at three generators either \(r_4\le6\) or a single row
+combination spanning the cotangent space suffices for \(\beta_2\ge10\).
+At four generators \(r_4\le5\) suffices. The reversed criteria use
+\(r_2\) and the transpose of \(d_5\). The cyclic case admits a
+different proof which extends to mixed characteristic.
 
 \begin{theorem}\label{th:aci}
 Let \((R,\mm)\) be a regular local ring of dimension \(c\ge2\). If
@@ -149,7 +204,7 @@ has a single shift degree, then
 resolution.
 \end{theorem}
 
-Here \(F^\vee=\Hom_S(F,S)\) denotes the graded dual. The first
+For free modules \(F^\vee=\Hom_S(F,S)\) denotes the graded ring dual. The first
 assertion imposes no condition on regularity or on the later shifts.
 The hypotheses at the two ends are separate.
 
@@ -158,7 +213,7 @@ For Laurent polynomials let \(v^*(z)=v(z^{-1})\) and write
 \[
 \begin{gathered}
  P=(1-z)^5,\quad m=\Hilb_M(z),\quad f_i=\sum_j\beta_{i,j}z^j,\quad
- A=f_2-f_1+f_0,\quad B=f_3-f_4+f_5,\\
+ C=f_1-f_0,\quad A=f_2-C,\quad B=f_3-f_4+f_5,\\
  \lambda(v)=\frac{v(z)^2-v(z^2)}2,\qquad
  \sigma(v)=\frac{v(z)^2+v(z^2)}2 .
 \end{gathered}
@@ -188,6 +243,57 @@ Every vector bundle \(V\) on \(\PP^4_k\) with
 Here \(H^i_*V=\bigoplus_{t\in\mathbb Z}H^i(\PP^4_k,V(t))\).
 \end{corollary}
 
+
+\subsection{The length comparison}
+Write \(s=\ell\Sym^2 M\), \(a=\ell\wedgep2 M\), with powers over
+the ground ring, and use \(s',a'\) for \(M'\). In particular an
+exterior square always kills the diagonal. Put
+\[
+ (q,q')=\begin{cases}
+ (a,a')&\chark k\ne2,\\
+ (s,s')&\chark k=2 .
+ \end{cases}
+\]
+For the middle syzygy bundle \(E=\ker\widetilde d_2\) on \(\PP^4\)
+let \(N=\wedgep2 E\). Write \([T]=\Hilb_T(z)\) for graded modules.
+The following bound holds without any rank assumption.
+
+\begin{theorem}\label{th:obstruction}
+Put \(K=\im d_1\subset F_0\), \(D_i=\im(d_i\otimes_S M)\) and
+\(W=\ker(\Sym^2 K\to\Sym^2 F_0)\). In every characteristic,
+\begin{equation}\label{eq:universal}
+                [H^2_*N]\succeq[W]+[D_3].
+\end{equation}
+If \(r_2=5\) and \(r_3=4\), then
+\begin{equation}\label{eq:obstruction}
+                 s+q=2L+q'+P_0 ,
+\end{equation}
+where \(P_0\) is the sum of five nonnegative lengths in
+\eqref{eq:fivecosts}. In particular \(P_0\ge\ell D_2+\ell D_3\).
+\end{theorem}
+
+The obstruction involves only lengths. We may therefore forget the
+grading to bound its left side. This permits changing the columns
+even when they have different degrees.
+
+\begin{theorem}\label{th:local}
+Let \(M\) be a nonzero finite-length module over \(R=S_{\mm}\)
+with \(p\) generators and \(p+5\) relations in a minimal presentation.
+No grading is required. Over every field one has
+\[
+\begin{array}{ll}
+ p=2:&s\le L,\\
+ p=3:&s<7L/5,\quad a\le3L/5,\quad s+a<2L,\\
+ p=4:&s<11L/6.
+\end{array}
+\]
+\end{theorem}
+
+For three generators the strict inequality for \(s+a\) contradicts
+\eqref{eq:obstruction} when two is invertible. In characteristic two
+the left side of \eqref{eq:obstruction} is \(2s\). An estimate for
+\(s+a\) alone cannot give the same conclusion. Comparing with the
+opposite presentation will instead force \(s'\ge(7-r_4)L\).
 
 \subsection{Context and plan of the proof}
 
@@ -245,16 +351,36 @@ in \cite[Discussion~2.7]{Dugger} also appears in
 \cite[Example~2.4]{BG}. Theorem~\ref{th:aci} removes the type
 restriction for the second bound in every dimension in its setting.
 
-We first handle the extremal presentations and the cyclic length
-comparison. Sections~\ref{sec:sections} and~\ref{sec:tor} develop the
-bundle and Tor calculations. The proof for common degrees then divides
-according to \(p\). A bound on the last shift suffices for \(p\ge6\).
-For \(3\le p\le5\) we use a high moment of the entire Hilbert function.
-For \(p=2\) we apply the reflection at its center and use Chern
-classes to control the nine second shifts. The last sections examine
-which numerical information survives when the first shifts are spread
-out. The unrestricted bounds of ten and the predicted third rank of
-six remain open here.
+Our length argument also uses the generalized Koszul complexes of
+Buchsbaum--Rim and Kirby \cite{BR,Kirby}. At the two widths of interest
+the classical Euler characteristic formula \cite{Kirby85,HH} accounts
+for the equalities of lengths of complementary powers in minimal
+presentations. We give direct proofs, keeping the internal degrees
+and the maps between powers. The maps are important. If a width-four
+presentation covers \(M\) with kernel generated by \(v\), then \(s-L\)
+is a difference of two ranks of multiplication by \(v\). Duality
+pairs the first rank with the fourth and the second with the third.
+To compare the first two, we remove a common image and obtain a
+surjection from a symmetric cube onto the dual of the remaining
+kernel.
+
+Section~\ref{sec:br} treats extremal presentations and almost complete
+intersections. Sections~\ref{sec:sections} and~\ref{sec:tor} give the
+rank bound, the graded inequalities and \eqref{eq:universal}.
+Section~\ref{sec:strands} proves \eqref{eq:obstruction}.
+Sections~\ref{sec:cubic} and~\ref{sec:ends} give the local estimates
+and their Betti consequences. Section~\ref{sec:pencil} gives a second
+proof for two generators which determines the defect \(L-s\).
+Section~\ref{sec:more} develops tests for larger presentations.
+
+The degree restrictions in Theorem~\ref{th:common} use a different
+part of the exterior-square calculation. A last-shift estimate
+suffices for \(p\ge6\), and a moment of the Hilbert function handles
+\(3\le p\le5\). For \(p=2\) we give an independent argument using
+reflection and Chern classes. The later sections compare other
+operations on the bundles, formal diagrams and examples. The
+unrestricted individual bounds of ten and the predicted third rank
+of six remain open here.
 
 \section{Presentations and a length comparison}\label{sec:br}
 
@@ -408,36 +534,37 @@ Return to \(S\) and put \(X=\PP^4_k\), \(\FF_i=\widetilde F_i\).
 The sheafified resolution is locally split exact, since \(M\) is
 supported at the vertex. We use the two sequences
 \begin{equation}\label{eq:ke}
- 0\longrightarrow K\longrightarrow\FF_1\longrightarrow\FF_0
+ 0\longrightarrow \GB\longrightarrow\FF_1\longrightarrow\FF_0
  \longrightarrow0,\qquad
- 0\longrightarrow E\longrightarrow\FF_2\longrightarrow K
+ 0\longrightarrow E\longrightarrow\FF_2\longrightarrow \GB
  \longrightarrow0.
 \end{equation}
-Write \(r=\rank E=r_3\), \(N=\wedgep2 E\), \(U=\Sym^2 K\).
+Write \(r=\rank E=r_3\), \(N=\wedgep2 E\), \(U=\Sym^2 \GB\).
 The two expressions \(A,B\) for the class of \(E\) count
 \(\OO(-j)\) by \(z^j\). The dual resolution has middle bundle
 \(E^*\), with the two expressions \(B^*,A^*\). In particular
 \(\det E=\OO(-d)\) for \(d=A'(1)\).
 
-For a bundle \(V\), let \(H_i(V)=\Hilb_{H^i_*V}\), \(G(V)=H_0(V)\),
+For a bundle \(V\), write \(H_i(V)=[H^i_*V]\) for \(0\le i\le3\),
 and put
 \[
- s(V)=H_1(V)-H_2(V)+H_3(V),\qquad h_i(V)=H_i(V)(1)\quad(1\le i\le3).
+ \coh(V)=H_1(V)-H_2(V)+H_3(V),\qquad h_i(V)=H_i(V)(1)\quad(1\le i\le3).
 \]
 Only finite intermediate cohomology or regular differences of series
 will be evaluated at one. Line bundles have no intermediate cohomology.
-Taking sections in \eqref{eq:ke}, the map \(F_2\to H^0_*K\) is onto
+Taking sections in \eqref{eq:ke}, the map \(F_2\to H^0_*\GB\) is onto
 by exactness on modules. Consequently
 \begin{equation}\label{eq:profile}
 \begin{aligned}
- (H^1_*K,H^2_*K,H^3_*K)&=(M,0,0), &G(K)&=(f_1-f_0)/P+m,\\
- (H^1_*E,H^2_*E,H^3_*E)&=(0,M,0), &G(E)&=B/P.
+ (H^1_*\GB,H^2_*\GB,H^3_*\GB)&=(M,0,0), &H_0(\GB)&=(f_1-f_0)/P+m,\\
+ (H^1_*E,H^2_*E,H^3_*E)&=(0,M,0), &H_0(E)&=B/P.
 \end{aligned}
 \end{equation}
 
 \subsection{Duality with the section term retained}
 The following form of graded local duality fixes the power of \(z\)
-in the reflection. For \(D_V=H^0_*V\), one has
+in the reflection. For \(D_V=H^0_*V\), with
+\(D_V^\vee=\Hom_S(D_V,S)\), one has
 \begin{equation}\label{eq:duality}
  D_V^\vee=H^0_*(V^*),\qquad
  \Hilb_{\Ext^j_S(D_V,S)}=z^{-5}H_{4-j}(V)^*
@@ -469,11 +596,11 @@ above. The pairing on top cohomology gives
 duality, or by extending the line-bundle pairing along a sheafified
 free resolution.
 
-If \(G(V)=a/P+\delta\) with \(a,\delta\) Laurent polynomials, the
+If \(H_0(V)=a/P+\delta\) with \(a,\delta\) Laurent polynomials, the
 Euler series of the dual free resolution is
 \((a^*+P^*\delta^*)/P\). Since \(P^*/P=-z^{-5}\), we obtain
 \begin{equation}\label{eq:sectiondual}
-             G(V^*)-a^*/P=z^{-5}(s(V)-\delta)^* .
+             H_0(V^*)-a^*/P=z^{-5}(\coh(V)-\delta)^* .
 \end{equation}
 
 \subsection{The characteristic-two correction}
@@ -492,7 +619,7 @@ bundle powers over the structure sheaf.
 \begin{lemma}\label{lem:sym}
 One has \(H^2_*U\simeq\Qop(M)\), \(H^3_*U=0\), and
 \[
-               G(U)=\sigma(f_1-f_0)/P+H_1(U)-\qm .
+               H_0(U)=\sigma(f_1-f_0)/P+H_1(U)-\qm .
 \]
 \end{lemma}
 \begin{proof}
@@ -503,7 +630,7 @@ When two is invertible there is a locally split exact complex
 \]
 The middle map takes \(uv\) to \(u\otimes d_1v+v\otimes d_1u\),
 and the last map takes \(u\otimes w\) to \(d_1u\wedge w\).
-Splitting \(\FF_1=K\oplus\FF_0\) verifies exactness. In particular
+Splitting \(\FF_1=\GB\oplus\FF_0\) verifies exactness. In particular
 the diagonal maps with coefficient two. On sections the final
 cokernel is \(\wedgep2_S M\), by the presentation of \(M\).
 Breaking at the middle image and taking cohomology gives the claims,
@@ -512,23 +639,23 @@ since \(\sigma(f_1)-f_1f_0+\lambda(f_0)=\sigma(f_1-f_0)\).
 In every characteristic the alternating difference and symmetric
 multiplication give the exact complex
 \begin{equation}\label{eq:alt}
- 0\to\wedgep2 K\to\wedgep2\FF_1\to
+ 0\to\wedgep2 \GB\to\wedgep2\FF_1\to
  \FF_1\otimes\FF_0\to\Sym^2\FF_0\to0.
 \end{equation}
 The same splitting proves exactness. Now the numerator is
 \(\lambda(f_1-f_0)\) and the second cohomology is \(\Sym^2_S M\).
 In characteristic two the lost diagonal is restored by
 \[
- 0\longrightarrow\Fr^*K\longrightarrow U
-           \longrightarrow\wedgep2 K\longrightarrow0 .
+ 0\longrightarrow\Fr^*\GB\longrightarrow U
+           \longrightarrow\wedgep2 \GB\longrightarrow0 .
 \]
 For absolute Frobenius the first map sends a pulled-back basis element
 to its square. The squares transform by the entrywise squared change
 of basis and are the kernel of the alternating quotient. Pullback of
 the first sequence in \eqref{eq:ke} remains exact by local splitting.
-Thus \(\Fr^*K\) has zero second and third cohomology in all twists and
+Thus \(\Fr^*\GB\) has zero second and third cohomology in all twists and
 \[
- G(\Fr^*K)=(f_1(z^2)-f_0(z^2))/P+H_1(\Fr^*K).
+ H_0(\Fr^*\GB)=(f_1(z^2)-f_0(z^2))/P+H_1(\Fr^*\GB).
 \]
 The long exact sequence adds the two section series with their first
 cohomology corrections, giving the formula by
@@ -538,16 +665,16 @@ fields.
 
 \subsection{Comparing the two ends}
 Apply the alternating complex to the second sequence in \eqref{eq:ke},
-and let \(J\) be the image in \(\FF_2\otimes K\). Thus
+and let \(J\) be the image in \(\FF_2\otimes \GB\). Thus
 \[
  0\longrightarrow N\longrightarrow\wedgep2\FF_2
- \longrightarrow\FF_2\otimes K\longrightarrow U\longrightarrow0.
+ \longrightarrow\FF_2\otimes \GB\longrightarrow U\longrightarrow0.
 \]
 We have \(H_1(J)=H_2(N)\), \(H_2(J)=H_3(N)\), and
 \[
 \begin{aligned}
- G(N)&=\lambda(f_2)/P-G(J)+H_1(N),\\
- G(J)&=f_2G(K)-G(U)+H_1(J)-f_2m+H_1(U)-H_2(J).
+ H_0(N)&=\lambda(f_2)/P-H_0(J)+H_1(N),\\
+ H_0(J)&=f_2H_0(\GB)-H_0(U)+H_1(J)-f_2m+H_1(U)-H_2(J).
 \end{aligned}
 \]
 Both \(f_2m\) and \(H_1(U)\) cancel on substituting
@@ -555,35 +682,37 @@ Both \(f_2m\) and \(H_1(U)\) cancel on substituting
 \(\lambda(v-w)=\lambda(v)-vw+\sigma(w)\) and
 \eqref{eq:sectiondual} give
 \begin{equation}\label{eq:both}
- G(N)-\frac{\lambda(A)}P=s(N)-\qm,\qquad
- G(N^*)-\frac{\lambda(A)^*}P=z^{-5}\qm^*.
+ H_0(N)-\frac{\lambda(A)}P=\coh(N)-\qm,\qquad
+ H_0(N^*)-\frac{\lambda(A)^*}P=z^{-5}\qm^*.
 \end{equation}
 Apply the first equality to the dual resolution and compare with the
 second. Using \(A-B=Pm\) yields
 \begin{equation}\label{eq:signed}
 \begin{aligned}
- s(N)&=\qm+z^{-5}(\qm')^*+\frac{\lambda(B)-\lambda(A)}P\\
+ \coh(N)&=\qm+z^{-5}(\qm')^*+\frac{\lambda(B)-\lambda(A)}P\\
      &=\qm+z^{-5}(\qm')^*
        +\frac{(1+z)^5m(z^2)-(A+B)m}{2}.
 \end{aligned}
 \end{equation}
 In particular
 \begin{equation}\label{eq:length}
-              s(N)(1)=(16-r)L+\ell\Qop(M)+\ell\Qop(M').
+              \coh(N)(1)=(16-r)L+\ell\Qop(M)+\ell\Qop(M').
 \end{equation}
 
 \begin{proof}[Proof of the rank and numerical assertions in
 Theorems~\ref{th:main} and~\ref{th:aci}]
-For \(r\le2\), \(N\) is zero or a line bundle, so \(s(N)(1)=0\).
+For \(r\le2\), \(N\) is zero or a line bundle, so \(\coh(N)(1)=0\).
 For \(r=3\) the wedge pairing gives \(N=E^*\otimes\det E\), hence
-\(s(N)(1)=-L\). Both contradict \eqref{eq:length}. Thus \(r\ge4\).
+\(\coh(N)(1)=-L\). Both contradict \eqref{eq:length}. Thus \(r\ge4\).
 If \(r_2=4\), Lemma~\ref{lem:br} gives
 \(\beta_2=\binom{p+4}3\ge10\). Otherwise
 \(\beta_2=r_2+r_3\ge9\), with equality only at \((r_2,r_3)=(5,4)\).
 For \(p=1\) this would be a twist of a quotient by six minimal
 equations, excluded by the length comparison. Dualizing proves the
-assertions at the other end. The remaining degree restriction follows
-from Theorem~\ref{th:common}, proved in Section~\ref{sec:two}.
+assertions at the other end. This proves the rank bounds and reduces
+any failure at the second position to \(p\ge2\), \(r_2=5\), \(r_3=4\).
+The stronger restrictions follow in Sections~\ref{sec:ends}
+and~\ref{sec:two}.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:bundle}]
@@ -601,17 +730,20 @@ can only decrease the rank of the kernel there. Thus
 \end{proof}
 
 
-\section{Self-Tor and the two graded inequalities}\label{sec:tor}
+\section{Self-Tor and the middle cohomology}\label{sec:tor}
 
-Write \(T_i=\Tor_i^S(M,M)\), \(\mathsf S_j(M)=\Sym^j_S M\), and
-\(D_2=\im(F_2\otimes_S M\to F_1\otimes_S M)\).
+Write \(T_i=\Tor_i^S(M,M)\), \(\Pow jM=\Sym^j_S M\) for \(j>0\)
+and \(D_i=\im(d_i\otimes_S M)\subset F_{i-1}\otimes M\).
+Recall that \(K=\im d_1\) is a module, whereas
+\(\GB=\ker\widetilde d_1\) is the bundle in \eqref{eq:ke}.
+Thus \(\widetilde K=\FF_0\) and \(H^0_*\GB=\ker d_1\).
 We will bound the third cohomology in \eqref{eq:signed} and use
 duality for the first. The reason for separating out \(\qm\) becomes
 apparent in characteristic two.
 
 \begin{proposition}\label{prop:norm}
-Let \(I\) be the image of \(H^1_*(\wedgep2 K)\) in \(T_1\) under
-alternating inclusion into \(H^1_*(K\otimes K)\) followed by the
+Let \(I\) be the image of \(H^1_*(\wedgep2 \GB)\) in \(T_1\) under
+alternating inclusion into \(H^1_*(\GB\otimes \GB)\) followed by the
 natural quotient below. There is an exact sequence
 \begin{equation}\label{eq:norm}
  0\longrightarrow T_1/I\longrightarrow H^3_*N
@@ -629,7 +761,7 @@ The sequences through \(J\) give
  H^3_*N=\coker\bigl(F_2\otimes_S M\longrightarrow H^1_*U\bigr).
 \end{equation}
 To compute the map, tensor the two-term complex \(\FF_1\to\FF_0\)
-with itself. It resolves \(K\otimes K\) from the left, with terms
+with itself. It resolves \(\GB\otimes \GB\) from the left, with terms
 in cochain positions \(0,1,2\). In position one its sections are
 \[
        (F_1\otimes F_0)\oplus(F_0\otimes F_1).
@@ -638,19 +770,19 @@ We use the tensor differential in homological resolution indices.
 Thus the boundary of \(u\otimes v\) from position zero is
 \((-u\otimes d_1v,d_1u\otimes v)\) and the next map is the sum
 of the two induced maps. Line-bundle vanishing identifies the positive
-cohomologies of the section complex with \(H^1_*(K\otimes K)\) and
-\(H^2_*(K\otimes K)\). The latter is \(T_0\). For the former the two
+cohomologies of the section complex with \(H^1_*(\GB\otimes \GB)\) and
+\(H^2_*(\GB\otimes \GB)\). The latter is \(T_0\). For the former the two
 missing boundary spaces from the full tensor resolution are the
 images of \(F_2\otimes F_0\) and \(F_0\otimes F_2\).
 Restoring them gives the quotient onto \(T_1\), since the full
 resolution computes derived tensor product. Both maps factor through
 the corresponding copies of \(F_2\otimes M\) modulo the existing
 boundaries. For example \(d_2w\otimes d_1v\) is already a boundary.
-These maps arise from \(\FF_2\to K\) in the two factors and have the
+These maps arise from \(\FF_2\to \GB\) in the two factors and have the
 same image in \(H^1_*U\) by symmetry.
 
 Now take cohomology of
-\(0\to\wedgep2 K\to K\otimes K\to U\to0\).
+\(0\to\wedgep2 \GB\to \GB\otimes \GB\to U\to0\).
 The map on second cohomology is \(\nu\). Indeed
 \eqref{eq:alt} maps to the tensor complex by alternating inclusion,
 the paired map \(u\otimes w\mapsto(u\otimes w,w\otimes u)\),
@@ -701,7 +833,7 @@ The resulting right side for the half-difference is \((f_1+f_4)m\).
 Adding \((A+B)m\) after doubling proves \eqref{eq:double}.
 
 In rank four the perfect pairing \(N\otimes N\to\det E\) identifies
-\(N^*=N(d)\), so \(G(N)=z^dG(N^*)\) and
+\(N^*=N(d)\), so \(H_0(N)=z^dH_0(N^*)\) and
 \(H_1(N)=z^{d-5}H_3(N)^*\). Subtract the two expressions in
 \eqref{eq:both} after this twist. The result is the exact identity
 \begin{equation}\label{eq:reflectid}
@@ -712,37 +844,1586 @@ Two applications of the same presentation estimate
 \eqref{eq:upper} now prove \eqref{eq:reflect}.
 \end{proof}
 
-\subsection{What remains after taking lengths}
-Let \(h_i=h_i(N)\) and \(C_0\) be the length of the cokernel on
-sections of \(\FF_2\otimes K\to U\). The sequence through \(J\)
-identifies this cokernel with the kernel of
-\(H^2_*N\to F_2\otimes M\) and gives
-\(h_3-h_2=h_1(U)-\beta_2L-C_0\).
-For \(r=4,\ \beta_2=9\), put \(Q_\Sigma=\ell\Qop(M)+\ell\Qop(M')\).
-Then \eqref{eq:length} and \(h_1=h_3\) give
-\[
- 2h_3=12L+Q_\Sigma+h_2,\qquad
- h_3=21L+Q_\Sigma+C_0-h_1(U).
-\]
-In particular \(2h_1(U)\ge21L+Q_\Sigma+C_0\) by \eqref{eq:coker}.
-Eliminating \(h_3\) with \eqref{eq:upper} gives
-\[
- 2\ell \mathsf S_2(M)+\ell\Qop(M)-\ell\Qop(M')
-       =2L+2\ell D_2+2\ell I+h_2 .
-\]
-These constraints explain why the estimate \( \ell T_1\le5L+\ell T_0\)
-at \(r_2=5\) is insufficient. We next use the distribution in degree
-of the terms in \eqref{eq:reflectid}.
+\subsection{Recovering the kernel in middle cohomology}
 
+In \eqref{eq:reflectid} the term \(H_2(N)\) occurs with a minus sign.
+Dropping it loses information about the same cycles that contribute
+to \(H_3(N)\). We now identify the part that can be recovered. Put
+\[
+ Z=H^1_*(\wedgep2\GB),\qquad
+ W=\ker(\Sym^2 K\longrightarrow\Sym^2 F_0).
+\]
+The second module has finite length since \(K=F_0\) off the vertex.
+
+\begin{lemma}\label{lem:projection}
+There is a projection \(\pi:Z\to F_1\otimes M\) with
+\(\ker\pi=W\), \(D_2\subset\im\pi\) and
+\((\im\pi)/D_2=I\subset T_1\). Thus
+\begin{equation}\label{eq:projection}
+                         [Z]=[W]+[D_2]+[I].
+\end{equation}
+When two is invertible \(W\simeq T_2^-\) for signed interchange.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:alt} and line-bundle vanishing,
+\[
+ Z=\frac{\ker(F_1\otimes F_0\longrightarrow\Sym^2 F_0)}
+         {\langle x\otimes d_1y-y\otimes d_1x\rangle}.
+\]
+Project the second factor to \(M\). Applying \(d_1\) on the first
+factor of a cycle gives an alternating tensor in \(F_0\otimes F_0\).
+It dies on projecting the first factor to \(M\), hence also on
+projecting the second by interchange. Thus \(\pi\) takes values in
+cycles. Taking syzygies in the first factor gives \(D_2\) in its
+image. The chain map of Proposition~\ref{prop:norm} followed by
+augmentation on the second factor gives exactly this projection
+modulo \(D_2\), identifying the quotient with \(I\).
+
+On \(F_1\otimes K\) the displayed relations already kill the image
+of \((\ker d_1)\otimes K\), by taking \(x\in\ker d_1\).
+On the resulting \(K\otimes K\) they impose precisely the symmetric
+relations. The remaining cycle condition is vanishing in
+\(\Sym^2 F_0\), proving the kernel assertion in every characteristic.
+
+To check the sign, shift across \(0\to K\to F_0\to M\to0\) once
+in each factor. This identifies \(T_2\) first with
+\(\Tor_1^S(K,M)\), then with
+\(\ker(K\otimes K\to F_0\otimes F_0)\), since \(K\otimes F_0\)
+embeds in the latter free module. On a total two-cycle of
+\(F_\bullet\otimes F_\bullet\) with components in bidegrees
+\((2,0),(1,1),(0,2)\), the two connecting maps send the middle
+component \(b\) to \((d_1\otimes d_1)b\) in \(K\otimes K\), up to
+an overall sign. Indeed the boundary of the first component is
+cancelled by the differential of \(b\) in the second factor, so \(b\)
+provides the lift for the next connecting map. Interchange acts on
+\(b\) by negative swap. Averaging the ordinary swap when two is
+invertible identifies its symmetric part with the symmetric quotient,
+giving the last assertion.
+\end{proof}
+
+Use the locally split sequence
+\[
+ 0\longrightarrow\wedgep2\GB\xrightarrow{\iota}
+ \GB\otimes\GB\xrightarrow{\rho}U\longrightarrow0.
+\]
+Set \(T=H^1_*(\GB\otimes\GB)\) and define
+\[
+\begin{aligned}
+ B_0&=\im(H^0_*U\longrightarrow Z),&
+ C_0&=\coker(F_2\otimes H^0_*\GB\longrightarrow H^0_*U),\\
+ \gamma&:M\otimes F_2\longrightarrow T,&
+ \theta&=H^1_*(\rho)\gamma .
+\end{aligned}
+\]
+Here \(B_0\) is the connecting image, and \(\gamma\) is induced by
+\(\FF_2\to\GB\) in the second factor. We identify the two orders
+of the factors before taking the symmetric quotient.
+
+\begin{proposition}\label{prop:recovery}
+At arbitrary width, \(C_0\) maps onto \(B_0\),
+\(D_3\subset\ker\gamma\) after interchanging factors, and
+\begin{equation}\label{eq:recovery}
+ H_2(N)=[W]+[D_3]+[\ker\gamma/D_3]+[\ker(C_0\to B_0)] .
+\end{equation}
+In particular \eqref{eq:universal} holds coefficient by coefficient.
+\end{proposition}
+\begin{proof}
+Tensor the first sequence of \eqref{eq:ke} on the right by \(\GB\).
+The resulting map \(\alpha:T\to F_1\otimes M\) has kernel the
+connecting image of \(F_0\otimes H^0_*\GB\). This equals
+\(\im\gamma\). Indeed, replacing the right factor by \(\FF_2\)
+gives connecting image all of \(M\otimes F_2\), and
+\(F_0\otimes F_2\to F_0\otimes H^0_*\GB\) is surjective.
+The paired map in the proof of Proposition~\ref{prop:norm} gives
+\(\alpha H^1_*(\iota)=\pi\) up to sign, by taking its
+\(F_1\otimes F_0\) component modulo the second-factor relations.
+Consequently \(B_0\subset W\) and
+\[
+ \im\gamma\cap\ker H^1_*(\rho)=H^1_*(\iota)(W)\simeq W/B_0.
+\]
+The two sequences through \(J\) now give, together with this intersection,
+\begin{equation}\label{eq:filtration}
+\begin{aligned}
+ 0&\to C_0\to H^2_*N\to\ker\theta\to0,\qquad
+                   H^3_*N=\coker\theta,\\
+ 0&\to\ker\gamma\to\ker\theta\to W/B_0\to0 .
+\end{aligned}
+\end{equation}
+Every section in the image of \(F_2\otimes H^0_*\GB\) lifts to
+a section of \(\GB\otimes\GB\), so the connecting map induces
+\(C_0\twoheadrightarrow B_0\). Finally \(d_2d_3=0\) gives the
+inclusion of \(D_3\). Adding Hilbert series gives \eqref{eq:recovery}.
+The quotient of sections thus supplies exactly the classes lost to
+\(B_0\), without a splitting of either sequence.
+\end{proof}
+
+\subsection{The rank-four length equations}
+Write \(h_i=h_i(N)\). From \eqref{eq:filtration},
+\(h_3-h_2=h_1(U)-\beta_2 L-\ell C_0\).
+When \(r=4\) and \(\beta_2=9\) put \(Q_\Sigma=q+q'\).
+Equation~\eqref{eq:length} and \(h_1=h_3\) give
+\begin{equation}\label{eq:rankfourlength}
+ 2h_3=12L+Q_\Sigma+h_2,\qquad
+ h_3=21L+Q_\Sigma+\ell C_0-h_1(U).
+\end{equation}
+In particular \(2h_1(U)\ge21L+Q_\Sigma+\ell C_0\) by \eqref{eq:coker}.
+Eliminating \(h_3\) using \eqref{eq:upper} yields
+\[
+             2s+q-q'=2L+2\ell D_2+2\ell I+h_2 .
+\]
+The estimate \(\ell T_1\le5L+\ell T_0\) alone leaves the terms on
+the right uncontrolled. By \eqref{eq:recovery} we can retain
+\(\ell W\) inside \(h_2\). It remains to determine \(\ell Z\)
+in \eqref{eq:projection}.
+
+\section{Complementary powers and the rank-four obstruction}\label{sec:strands}
+
+The module \(Z\) is a first homology of a generalized Koszul complex.
+At width five there is room for exactly one positive homology group.
+Reversing the complex identifies it with the dual of a symmetric
+power. We give the construction also at width four, where it will
+control multiplication on a cover.
+
+\subsection{The determinantal complexes}
+Use \(S\) in the graded case and \(R=S_{\mm}\) in the local case,
+with \(\dd=\mm R\). For a free module write \({}^\vee\) for its
+ring dual, and for a finite-length module write \({}^\vee\) for
+its \(k\)-dual, graded by \((T^\vee)_i=(T_{-i})^*\) when appropriate.
+For the latter modules local \(\Ext\) into the ring is concentrated
+in degree five and is naturally \(T^\vee\) there, after fixing a
+trace. In the graded case the answer is \(T^\vee(5)\).
+Indeed, choose \(h\) with all \(x_i^h\) killing the modules in a
+given finite diagram. The quotient by these powers has a Koszul
+resolution whose dual has just this quotient in degree five, with
+shift \(5h\) in the graded case. Pair complementary monomials by
+the coefficient of \(\prod_i x_i^{h-1}\) in their product. Dualizing
+over the quotient into itself is then exact, with residual shift
+\(5h-5(h-1)=5\). For the change of rings, apply \(\Hom\) from a
+free resolution over the quotient into the complex obtained by
+applying \(\Hom\) from the quotient into an injective resolution
+of the ring. Adjunction in one order computes the desired \(\Ext\),
+and the other order has only the degree-five row.
+
+Let \(\phi:H\to F\) have ranks \(p+w,p\), with \(w=4\) or \(5\),
+entries in the maximal ideal and nonzero finite-length cokernel \(T\).
+Here and below the width of a specified matrix includes any redundant
+columns. Use the convention
+\[
+ \Pow jT=\Sym^j T\quad(j\ge1),\qquad
+ \Pow0T=R/I_p(\phi)
+\]
+with \(S\) in place of \(R\) for graded presentations. This degree-zero
+term acts on the positive powers by the adjugate identity. It is
+not the ordinary zeroth symmetric power.
+
+For \(0\le j\le w\), the terms of \(\LL_j=\LL_j(\phi)\) in positions
+\(0\le i\le w+1\) are
+\begin{equation}\label{eq:strands}
+ (\LL_j)_i=
+ \begin{cases}
+ \wedgep i H\otimes\Sym^{j-i} F & i\le j,\\
+ \wedgep{p+i-1}H\otimes(\Sym^{i-j-1}F)^\vee
+                     \otimes\det F^\vee & i>j .
+ \end{cases}
+\end{equation}
+Write \(\phi=\sum_l u_l\alpha_l\) in an ordered basis of \(F\),
+and \(\Omega=\alpha_1\wedge\cdots\wedge\alpha_p\).
+Use contraction with \(\iota_{\eta\wedge\zeta}=\iota_\zeta\iota_\eta\)
+and trivialize determinant factors in these bases. For \(i\le j\)
+the differential is \(\sum_l\iota_{\alpha_l}\otimes u_l\) with
+multiplication in the symmetric algebra. For \(i\ge j+2\) use the
+transpose of multiplication on the dual symmetric factors. At the
+join \(i=j+1\) use \(\iota_\Omega\). Commuting multiplications and
+the exterior signs give square zero away from the join, and repeated
+rows give both zero composites at the join. In particular \(\LL_1\)
+uses precisely the maps of Lemma~\ref{lem:br}.
+
+\begin{lemma}\label{lem:strands}
+The zeroth homology of \(\LL_j\) is \(\Pow jT\). At width four
+\(\LL_j\) is a free resolution, and locally
+\(\Pow jT^\vee\simeq\Pow{4-j}T\), where the dual is taken after
+forming the power. At width five the only possible positive homology
+is in degree one. In the graded case, with
+\(\det H\otimes\det F^\vee=S(-d_{\GB})\), it is
+\begin{equation}\label{eq:firststrand}
+ H_1(\LL_j)\simeq \big(\Pow{5-j}T\big)^\vee(5-d_{\GB}).
+\end{equation}
+The local formula omits the shift.
+\end{lemma}
+\begin{proof}
+The zeroth assertion is the presentation by products of relations,
+or the maximal-minor map for \(j=0\). Complementary wedges identify
+\((\LL_j)_i\) with the dual of \((\LL_{w-j})_{w+1-i}\) tensored
+with \(\det H\otimes\det F^\vee\). The wedge exponents sum to
+\(p+w\), multiplication pairs with its transpose, and the two
+determinant contractions are adjoint up to the shuffle sign.
+Degreewise signs can thus be chosen to identify the complexes.
+
+Off the closed point split \(H=\ker\phi\oplus F\). With \(b\) kernel
+factors fixed, the part for \(b<j\) is a Koszul strand of degree
+\(j-b>0\) on \(F\), and that for \(b>j\) is the dual strand of degree
+\(b-j\). These split by the monomial contraction in Lemma~\ref{lem:br}.
+At \(b=j\) the determinant identifies the two copies of the kernel
+wedge. Hence every homology has finite length. Applying \(\Hom\)
+into an injective resolution, one filtration computes the dual free
+complex, while the other has \(\Ext^a(H_i(\LL_j),R)\) in total
+degree \(a+i\), with only \(a=5\) surviving. Since the dual ends
+in degree \(w+1\), homology vanishes for \(i>w-4\). Comparing
+degree five with the reversed complementary complex gives the
+assertions, including the determinant twist.
+\end{proof}
+
+\subsection{All the graded differences}
+Now \(\phi=d_1\), \(w=5\), \(d_{\GB}=C'(1)\), so
+\(\det\GB=\OO(-d_{\GB})\). For a signed character \(v=\sum v_bz^b\)
+write \(e_j(v)=[u^j]\prod_b(1+uz^b)^{v_b}\).
+For any Laurent polynomial set \(v^{[h]}=z^{h-5}v^*\), and write
+\(s_j(z)=[\Pow jM]\). Thus \(s_1=m\), \(s_2(1)=s\).
+\begin{proposition}\label{prop:complement}
+For \(0\le j\le5\),
+\begin{equation}\label{eq:complement}
+ s_j-s_{5-j}^{[d_{\GB}]}=
+ \frac{(-1)^j}{P}\left(e_j(C)-z^{d_{\GB}}e_{5-j}(C)^*\right).
+\end{equation}
+In particular
+\begin{equation}\label{eq:complength}
+ \ell\Pow2M=\ell\Pow3M,\qquad
+ \ell\Pow4M=L,\qquad \ell\Pow5M=\ell S/I_p(d_1).
+\end{equation}
+Moreover \(Z\simeq(\Pow3M)^\vee(5-d_{\GB})\), so \(\ell Z=s\).
+\end{proposition}
+\begin{proof}
+Alternating the lower terms of \eqref{eq:strands} gives
+\((-1)^je_j(C)/P\), by expanding the reciprocal factors for
+\(F_0\). The upper terms are the reversed complementary lower terms
+with the determinant shift. Their sign relative to \((-1)^j\)
+is negative since the reversal is about homological degree three
+and \(5-j\) has opposite parity to \(j\). Equation~\eqref{eq:firststrand}
+now gives \eqref{eq:complement}. In particular the numerators for
+\(j=4,5\) are \(e_4(C)-z^{d_{\GB}}C^*\) and
+\(z^{d_{\GB}}-e_5(C)\).
+
+Each numerator vanishes to order at least six at one. Set \(z=\exp x\)
+and choose five complex numbers whose first five power sums are
+the signed power sums of the shifts of \(C\). Newton's recursion
+determines the elementary coefficients of a monic quintic having
+these roots. Their sum is \(d_{\GB}\), and the constant power sum
+agrees by rank. Replacing \(C(\exp x)\) by the sum of the five
+exponentials thus preserves the series through order five, also
+with \(x\) replaced by any integer multiple. The logarithm of the
+generating product for \(e_j(C)\) is
+\(\sum_{b\ge1}(-1)^{b-1}u^b C(z^b)/b\), so all the needed exterior
+characters are preserved to that order. For five roots the difference
+vanishes identically by taking complementary subsets. Division by
+\(P\) proves \eqref{eq:complength} over any field, since only
+integral characters are evaluated. Finally the middle cycles and
+boundaries of \eqref{eq:alt} on sections are those of \(\LL_2\)
+in position one, proving the assertion about \(Z\).
+\end{proof}
+
+Reduction modulo \(\mm\) gives \(s\ge\binom{p+2}3\) and
+\(L\ge\binom{p+3}4\). Write \(\mathrm{BR}_2\subset\ker d_1\)
+for the image of the determinant map of \(\LL_1\). Then
+\[
+ \ker d_1/\mathrm{BR}_2\simeq(\Pow4M)^\vee(5-d_{\GB}).
+\]
+Its minimal number of generators is the socle dimension of \(\Pow4M\).
+Equivalently it is \(\beta_2\) minus the dimension spanned by
+the determinant vectors in \(\ker d_1/\mm\ker d_1\).
+
+One can also see the dual of the cube directly on \(X\). Resolve
+\(\wedgep3\GB^*\) by
+\((\Sym^i\FF_0)^*\otimes\wedgep{3-i}\FF_1^*\) in positions
+\(-i\), \(0\le i\le3\), using the dual split strands. The rows of
+term cohomology are zero and four. In total degree one only the
+kernel at position \(-3\) in row four contributes, and no higher
+arrow can leave it. Dualizing gives the symmetric cube as the last
+cokernel, with the canonical shift. Tensoring by \(\det\GB\)
+recovers the formula for \(Z\). The determinant join in
+\eqref{eq:strands} also handles longer complexes where an arrow
+can cross five columns.
+
+\subsection{The obstruction at one end and the estimate at the other}
+\begin{proof}[Completion of the proof of Theorem~\ref{th:obstruction}]
+By \eqref{eq:projection}, \eqref{eq:upper} and
+Proposition~\ref{prop:complement}, at width five
+\begin{equation}\label{eq:wlength}
+ \ell W=s-\ell D_2-\ell I,\qquad h_3=5L+q+\ell W .
+\end{equation}
+In rank four, \eqref{eq:rankfourlength} now reads
+\begin{equation}\label{eq:widentity}
+                     2\ell W=2L+q'-q+h_2.
+\end{equation}
+Substitute \eqref{eq:recovery} on the right, cancel one copy of
+\(\ell W\), then use \eqref{eq:wlength} once more. This proves
+\eqref{eq:obstruction} with
+\begin{equation}\label{eq:fivecosts}
+ P_0=\ell D_2+\ell I+\ell D_3+
+             \ell(\ker\gamma/D_3)+\ell\ker(C_0\to B_0).
+\end{equation}
+All five lengths are nonnegative. The first part was proved in
+Proposition~\ref{prop:recovery}.
+\end{proof}
+
+There is a graded refinement. Put
+\(R_Z=Cm+s_2-s_3^{[d_{\GB}]}\) and \(w_Z=[W]\).
+By \eqref{eq:upper} and \eqref{eq:projection},
+\(H_3(N)-\qm=R_Z+w_Z\). Thus \eqref{eq:reflectid} gives
+\begin{equation}\label{eq:refined}
+\begin{aligned}
+ \frac{z^d\lambda(A)^*-\lambda(A)}P
+ &=R_Z+R_Z^{[d]}+w_Z+w_Z^{[d]}-H_2(N)\\
+ &\preceq R_Z+R_Z^{[d]}+w_Z^{[d]}-[D_3].
+\end{aligned}
+\end{equation}
+One may bound \(w_Z^{[d]}\) above by \([Z]^{[d]}\).
+The correction \(s_2-s_3^{[d_{\GB}]}\) has total zero, but its
+coefficients need not vanish.
+
+\begin{corollary}\label{cor:opposite}
+If \(r_2=5\) and \(r_3=4\), then
+\begin{equation}\label{eq:other}
+ 7L+q'\le h_3(N)\le r_4 L+s'+q',\qquad s'\ge(7-r_4)L .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Since \(h_2\ge\ell W\), \eqref{eq:widentity} implies
+\(\ell W\ge2L+q'-q\). Use \eqref{eq:wlength} for the lower bound.
+For the upper bound the dual presentation has width \(r_4\), and
+its exterior square \(N^*=N(d)\) has the same third cohomology length.
+Apply the equality in \eqref{eq:upper} at that end and drop the two
+subtracted lengths.
+\end{proof}
+
+
+\section{Multiplication on a width-four cover}\label{sec:cubic}
+
+We work locally over \(R=S_{\mm}\), forgetting all internal degrees.
+The powers \(\Pow jD\) of a cover \(D\) will always be distinguished
+from the differential images \(D_i\) of Theorem~\ref{th:obstruction}.
+We may extend the field and localize again at the origin. This is
+a flat local change carrying the residue field to the new residue
+field, so it preserves finite lengths by composition series. It
+also preserves images, kernels, minimality and the presentations
+of symmetric and exterior powers. We use an infinite field for
+general choices.
+
+\subsection{Deleting a column}
+Suppose the relation module \(K\subset\dd F\), \(F=R^p\), is spanned
+by \(p+5\) columns, with \(M=F/K\) of finite length.
+We seek \(p+4\) of their linear combinations still spanning \(F\)
+off the closed point. This is possible even when the resulting
+columns cannot be chosen homogeneous.
+
+\begin{lemma}\label{lem:rees}
+A general constant change of columns gives a submodule \(K_0\)
+spanned by the first \(p+4\) columns with
+\(K^{h+1}=K_0K^h\) for all sufficiently large \(h\), products taken
+in \(\Sym F\). In particular \(D=F/K_0\) has finite length, and if
+\(v\) is the class of the last column then
+\[
+                A_0=Rv\subset\dd D,\qquad M=D/Rv.
+\]
+\end{lemma}
+\begin{proof}
+The Rees algebra generated by \(K\) in \(R[T_1,\ldots,T_p]\)
+is a domain of dimension at most \(5+p\). Indeed it is a localization
+of a finitely generated domain of transcendence degree at most
+\(5+p\), by clearing the unit denominators. Its special fiber modulo
+\(\dd\) has dimension at most \(4+p\), since every prime over \(\dd\)
+contains a nonzero element. In this standard graded fiber, \(p+4\)
+general linear forms have Artinian quotient. Choose successively
+off the finitely many top-dimensional components while the dimension
+is positive. Vanishing of the quotient in a fixed sufficiently high
+degree is an open rank condition, and the coefficient vectors can
+simultaneously be independent. Nakayama in each high degree gives
+the stated equality. At any nonclosed prime \(K=F\) locally. Passing
+the equality to the residue field and then to the symmetric algebra
+of the quotient by the image of \(K_0\) forces this quotient to be
+zero. This proves finiteness. The remaining assertions follow by
+restoring the last column.
+\end{proof}
+
+Hereafter \emph{any} such finite cover can be used. Only finiteness
+and the presentation by \(p+4\) columns are needed. The height bound
+in Lemma~\ref{lem:br} holds also for local matrices, by the same graph
+argument at the origin after clearing unit denominators. Hence a
+finite cover with \(p\) minimal generators needs all \(p+4\) columns.
+
+\subsection{Complementary multiplication}
+The lengths of the five modules \(\Pow jD\), \(0\le j\le4\),
+will be equal. The central point is that the pairings giving duality
+can all be realized by multiplication followed by a single trace.
+
+\begin{proposition}\label{prop:trace}
+There is a \(k\)-linear functional \(\tau:\Pow4D\to k\) such that
+\begin{equation}\label{eq:perfect}
+ \Pow jD\times\Pow{4-j}D\longrightarrow k,\qquad
+                  (b,c)\longmapsto\tau(bc)
+\end{equation}
+is a perfect balanced pairing for \(0\le j\le4\).
+\end{proposition}
+\begin{proof}
+Use the matrix \(\phi:H\to F\) of the cover and the bases in
+\eqref{eq:strands}. For \(x=\sum_l x_l'u_l\in F\), define the
+\((p-1)\)-form
+\[
+ \Omega_x(z_1,\ldots,z_{p-1})
+       =\det(x,\phi z_1,\ldots,\phi z_{p-1}).
+\]
+For \(0\le j\le3\), lift multiplication by \(x\) from \(\Pow jD\)
+to \(\Pow{j+1}D\) to a chain map \(\LL_j\to\LL_{j+1}\) by the
+following operators in position \(i\).
+\[
+ \begin{cases}
+  1\otimes m_x & i\le j,\\
+  (-1)^{p-1}\iota_{\Omega_x} & i=j+1,\\
+  (-1)^{p-1}(1\otimes m_x^\vee) & i\ge j+2 .
+ \end{cases}
+\]
+Here \(m_x\) denotes ordinary multiplication on the relevant free
+symmetric power. The two squares adjoining the middle operator commute
+because \(\alpha_l\wedge\Omega_x=x_l'\Omega\) and
+\(\Omega_x\wedge\alpha_l=(-1)^{p-1}x_l'\Omega\). In the first square
+the contraction by \(\alpha_l\) follows the middle operator, while
+in the second it precedes it. The other squares commute by commutativity
+of multiplication. This also works for \(p=1\) with a zero-form.
+
+Dualize in position five and use the complementary complexes of
+Lemma~\ref{lem:strands}. On their zeroth cokernels the resulting map
+is multiplication by \(x\) from \(\Pow{3-j}D\) to \(\Pow{4-j}D\),
+up to a sign independent of \(x\). Fix the signs successively starting
+at degree zero, so multiplication by every degree-one element is
+adjoint to multiplication by that element in complementary degrees.
+Take \(\tau\) to be the functional corresponding to \(1\in\Pow0D\)
+under the resulting duality with \(\Pow4D\). Moving the factors of
+a product across the pairing one at a time proves \eqref{eq:perfect},
+since products generate every positive power over \(R\).
+The use of transposes avoids any factorial in the comparison.
+\end{proof}
+
+\begin{lemma}\label{lem:locallength}
+Write \(L_D=\ell D\). At width four \(\ell\Pow jD=L_D\)
+for \(0\le j\le4\). At width five
+\(\ell\Pow jM=\ell\Pow{5-j}M\) for \(1\le j\le4\).
+Both assertions hold without homogeneity.
+\end{lemma}
+\begin{proof}
+Induct on the row count, starting at width four with one row,
+where all terms are the same cyclic algebra. Given the width-four
+assertion for \(p\) rows, cover a width-five presentation with \(p\)
+rows by Lemma~\ref{lem:rees}. The four lengths
+\(\rho_j=\ell(v\Pow{j-1}D)\), \(1\le j\le4\), satisfy
+\(\rho_j=\rho_{5-j}\) by adjointness. Since
+\(\ell\Pow jM=L_D-\rho_j\), this proves the width-five assertion,
+also for a redundant list of relations.
+
+Now take a width-four cover with \(p+1\) rows and kill the image
+\(e\) of one basis vector. The resulting \(B=D/Re\) has a width-five
+presentation with \(p\) rows by deleting the row. For
+\(e:\Pow{j-1}D\to\Pow jD\) the cokernel has length \(\ell\Pow jB\),
+and its kernel has length \(\ell\Pow{5-j}B\) by adjointness.
+These are equal by the preceding step, so consecutive powers of
+\(D\) have equal length. This completes the induction.
+\end{proof}
+
+\subsection{A quotient of a symmetric cube}
+By the lemma the changes in the first two powers on adjoining the
+column \(v\) give
+\[
+ L=L_D-\ell Rv,\qquad s=L_D-\ell(vD),\qquad
+ s-L=\ell Rv-\ell(vD),
+\]
+where \(vD\) is the image in \(\Pow2D\). To compare these two images
+choose one element \(e\in D\). The submodule \(Rve\) of the second
+is also a quotient of the first. Cancelling its length leaves two
+modules with a useful relation.
+
+\begin{theorem}\label{th:cubic}
+For every \(e\in D\), put
+\[
+ C_e=\ker(e:Rv\to\Pow2D),\qquad V_e=vD/Rve.
+\]
+Then
+\begin{equation}\label{eq:cubic}
+ s-L=\ell C_e-\ell V_e,\qquad
+                \Sym_R^3 V_e\twoheadrightarrow C_e^\vee .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The equality is the cancellation just described. On three classes
+represented by \(vx_1',vx_2',vx_3'\), \(x_i'\in D\), assign the
+functional
+\[
+                 b\longmapsto\tau(bx_1'x_2'x_3')\qquad(b\in C_e).
+\]
+If \(vx_i'=rve\), then for \(b=hv\in C_e\) one has
+\(bx_i'=hrve=rbe=0\). Thus the functional is independent of each
+lift. It is symmetric and balanced, and multiplication on the dual
+is by precomposition. It gives an \(R\)-linear map on the indicated
+cube. Every functional on \(C_e\subset D\) extends to \(D\) over
+\(k\). By \eqref{eq:perfect} these extensions are supplied by
+\(\Pow3D\), generated by triple products. This proves surjectivity.
+\end{proof}
+
+For two rows choose \(e\) to be the image of a basis vector. Then
+\(V_e\) is cyclic and its cube has the same length, proving \(s\le L\).
+For more rows we estimate the excess of a cube over its module.
+The cancellation in \eqref{eq:cubic} uses a single \(e\). For
+several elements the rank of the map into the direct sum of the
+targets need not equal the length of the sum of the images.
+
+\subsection{Cyclic factors}
+For an ordered list of generators of a finite-length module \(T\),
+let \(T_i^{\rm fl}\) be the span of the first \(i\), starting at zero.
+Write \(R/J_i=T_i^{\rm fl}/T_{i-1}^{\rm fl}\), with lengths \(l_i\)
+allowing zero, and put
+\[
+ F_{\rm fl}(T)=\sum_{i<j}\ell R/(J_i+J_j)
+                 \le\sum_{i<j}\min(l_i,l_j).
+\]
+\begin{lemma}\label{lem:flag}
+For every such list,
+\begin{align}
+ \ell\Sym^2 T&\le\ell T+F_{\rm fl}(T),&
+ \ell\wedgep2 T&\le F_{\rm fl}(T),\label{eq:flag}\\
+ \ell\Sym^3 T-\ell T
+ &\le\sum_i\left(\binom{i+1}2-1\right)l_i .\label{eq:flagcube}
+\end{align}
+\end{lemma}
+\begin{proof}
+Order the monomials of the prescribed degree lexicographically on
+their nonincreasing lists of indices. Replacing one generator by an
+earlier one decreases the monomial. Thus in the filtration by these
+monomials the cyclic factor at each monomial is killed by each
+\(J_i\) occurring in it. For squares the distinct pairs contribute
+at most the indicated pair lengths, and the diagonal contributes
+at most \(\sum_i l_i\) in the symmetric case and zero in the exterior
+case. For cubes there are \(\binom{i+1}2\) triples of largest index
+\(i\), each contributing at most \(l_i\). For a homogeneous list the
+same filtrations give coefficientwise upper bounds by the corresponding
+cyclic quotients shifted by the sums of the generator degrees.
+\end{proof}
+
+For a minimal width-five presentation with \(p\ge2\) this gives
+\begin{equation}\label{eq:strictflag}
+                         s<\frac{p+1}{2}L .
+\end{equation}
+Indeed, bound each minimum by the mean of the two lengths. Equality
+would require, for every ordered minimal generating set, that all
+lengths be \(L/p\) and all ideals in the flag coincide. Moving each
+generator in turn to the first position shows that its cyclic span
+has length \(L/p\). Their sum is direct by length, so for the original
+flag \(M\simeq(R/J)^p\). This requires at least \(5p>p+5\) minimal
+relations by the height of \(J\), a contradiction.
+
+\subsection{Simultaneous row evaluations}
+A row of a minimal presentation gives a cyclic quotient. We need to
+compare many such quotients at once, including after inhomogeneous
+basis changes. For a finite-length module \(T\) on \(h\) minimal
+generators with relation matrix \(\phi_T\), take a unimodular row
+\(u\in R^{1\times h}\) and let \(J_u(T)\) be the ideal of entries
+of \(u\phi_T\). Killing the image of \(\ker u\) gives \(R/J_u(T)\).
+Let
+\[
+                 c(T)=\min_u\ell R/J_u(T)
+\]
+after extending to an infinite field. The rows here have coefficients
+in the extended local ring.
+
+Choose \(H\) with \(\dd^H T=0\). Since \(J_u(T)\supset\Ann T\),
+all lengths can be computed over \(R/\dd^H\). The dimension of the
+row ideal there is the rank of the matrix of multiples of its
+generators. Thus the minimum colength occurs on a dense open set
+in the affine space of coefficients, by the nonvanishing of minors.
+The same rank argument minimizes the length modulo the span of
+any fixed number of general vectors. Invertible matrices over this
+truncated algebra form an open set, detected by the residue
+determinant, and taking the inverse is regular there. They lift to invertible
+matrices over \(R\). Thus a general basis and its inverse satisfy
+finitely many such conditions simultaneously. Further infinite field
+extension leaves these generic lengths unchanged. In particular the
+last cyclic factor of a general flag of \(T\) has length \(c(T)\).
+
+\begin{lemma}\label{lem:eval}
+For \(b\ge1\) and \(m=\binom{h+b-1}b\), general rows give a surjection
+\begin{equation}\label{eq:evaluation}
+          \Sym^b T\longrightarrow\bigoplus_{i=1}^m R/J_{u_i}(T).
+\end{equation}
+If \(\ell\Sym^b T=mc(T)\), the ideals of general rows are equal.
+\end{lemma}
+\begin{proof}
+Before taking quotients the evaluation matrix on free monomials is
+\((u_i^\alpha)_{i,|\alpha|=b}\). Its determinant is a unit for general
+rows. Over the infinite residue field the evaluation vectors span
+the dual since a polynomial vanishing on all tuples is zero.
+Choose a basis from this spanning set, then lift the nonvanishing
+condition. Evaluations descend modulo the row ideals, proving
+\eqref{eq:evaluation}. There are no multinomial coefficients.
+
+In the equality case the surjection is an isomorphism. Write an
+additional general evaluation as a linear combination of the fixed
+ones on free monomials. Every coefficient is a unit, since replacing
+any one fixed row by the new one again gives an invertible matrix.
+For \(z\in J_{u_i}(T)\), interpolate a free form with value \(z\)
+at \(i\) and zero at all other fixed rows. Its class is zero by the
+isomorphism. Evaluation at the extra row gives membership of \(z\)
+in the new ideal. Equal colengths force equality for every \(i\).
+\end{proof}
+
+\begin{proposition}\label{prop:strict}
+Set \(m_h=\binom{h+3}4\). At width five and for any finite cover
+as above,
+\begin{equation}\label{eq:strictrows}
+ m_p c(M)\le L,\qquad
+ m_{p-1}c(D)\le L\quad(p\ge2),
+\end{equation}
+and the second inequality is strict for \(p\ge3\).
+\end{proposition}
+\begin{proof}
+The first assertion follows by evaluating \(\Pow4M\), of length \(L\)
+by Lemma~\ref{lem:locallength}. For the second take the image \(e\)
+in \(D\) of a general first basis vector of \(F\), and put \(B=D/Re\).
+The minimum of \(\ell(D/Rx)\) over all \(x\in D\) occurs on a dense
+open set of lifts meeting the unimodular locus. Comparing with \(x=v\)
+gives \(\ell B\le L\). The presentation of \(B\) has width five
+and its rows lift to rows annihilating \(e\) in the free coordinates.
+Consequently
+\[
+ L\ge\ell B=\ell\Pow4B\ge m_{p-1}c(B)\ge m_{p-1}c(D).
+\]
+
+Suppose equality holds and \(p\ge3\). For general \(e\) the ideals
+of general rows killing it coincide by Lemma~\ref{lem:eval}.
+We claim the rows of a general invertible matrix on \(F\) all
+have the same ideal for \(D\). For two designated rows take a third
+index and let \(e\) come from the corresponding column of the inverse.
+This column is general and, conditional on it, the two rows form a
+general independent pair annihilating it. Indeed over the truncated
+algebra, on a chart with a specified coordinate of \(e\) invertible,
+complete \(e\) to a basis with the other coordinate vectors. In these
+coordinates the rows annihilating it form an arbitrary invertible
+frame on the other \(p-1\) coordinates, and the remaining row has
+value one at the column and is otherwise free. One can take the
+matrix at its generic point and adjoin independent auxiliary rows
+for \eqref{eq:evaluation}. Equality of ideals descends by faithful
+flatness. This applies to each of the finitely many pairs.
+
+Write \(J\) for the common ideal, of colength \(c(D)\). All entries
+of the cover in this basis belong to \(J\). Over \(A_J=R/J\) we have
+\(M/JM=A_J^p/A_J\bar v\). Its fourth symmetric power is the cokernel
+of multiplication by \(\bar v\) from \(\Sym^3(A_J^p)\) to
+\(\Sym^4(A_J^p)\). The source has a nonzero socle, killed by this
+map because \(v\in\dd D\). Therefore
+\[
+ L=\ell\Pow4M\ \ge\ \ell\Sym^4_{A_J}(M/JM)
+  >\left(\binom{p+3}4-\binom{p+2}3\right)c(D)=m_{p-1}c(D),
+\]
+a contradiction.
+\end{proof}
+
+\subsection{Three and four generators}
+
+\begin{proof}[Proof of Theorem~\ref{th:local}]
+The two-generator case follows from \eqref{eq:cubic}. With three
+rows choose a general ordered basis \(e_1,e_2,e_3\) of \(F\), using
+the same letters for its images in \(D\). The two generators
+\(ve_2,ve_3\) of \(V_{e_1}\) have cyclic factor lengths \(b,c\).
+Their cube contributes at most \(b+3c\) by \eqref{eq:flagcube}.
+Multiplication by \(v\) gives the second inequality in
+\[
+ s-L\le2\ell\big(vD/(Rve_1+Rve_2)\big)
+       \le2\ell\big(D/(Re_1+Re_2)\big)=2c(D).
+\]
+Since \(5c(D)<L\), this gives \(s<7L/5\).
+Separately, the last length in a general flag of \(M\) is \(c(M)\).
+Bound the first pair in \eqref{eq:flag} by its mean and each remaining
+pair by the last length. As \(15c(M)\le L\),
+\[
+           a\le\tfrac12 L+\tfrac32 c(M)\le\tfrac35 L .
+\]
+Adding proves the strict sum bound. When two is invertible this sum
+is \(\ell(M\otimes_R M)\).
+
+For four rows choose a general ordered basis and set
+\[
+ V=V_{e_1},\quad u=\ell V,\qquad
+ z_0=\ell\big(vD/(Rve_1+Rve_2+Rve_3)\big)\le c(D)<L/15 .
+\]
+Use the flag on \(V\) generated by the last three products \(ve_i\).
+Its first factor has length at least that of the second. For fixed
+general \(e_1\), the free module on the remaining coordinates maps
+onto \(V\). A general first vector in these coordinates has cyclic
+span of maximal length, by the rank argument above. The next factor
+has length at most the length of the cyclic span of its lift.
+The second length is therefore at most \((u-z_0)/2\). It follows that
+\[
+ \ell C_{e_1}\le\ell\Sym^3 V\le u+2(u-z_0)/2+5z_0=2u+4z_0.
+\]
+On the other hand \(V\) is a quotient of \(B=D/Re_1\), of length
+at most \(L\). This three-row presentation of width five satisfies
+\(\ell\Pow3B=\ell\Pow2B\le7L/5\) by Lemma~\ref{lem:locallength}
+and the three-row case. If a column is redundant, the height bound
+leaves a minimal presentation of width four and both powers have
+length \(\ell B\). Thus \(\ell C_{e_1}\le7L/5\) as well. Subtract
+\(u\) from each upper bound and average to obtain
+\[
+             s-L\le\tfrac12(7L/5+4z_0)<5L/6 .
+\]
+\end{proof}
+
+\section{Betti bounds without degree restrictions}\label{sec:ends}
+
+\begin{proof}[Proof of Theorem~\ref{th:ends}]
+Section~\ref{sec:sections} shows that failure at position two
+requires \(r_2=5,\ r_3=4,\ \beta_2=9\). Localizing preserves
+all lengths in \eqref{eq:obstruction}. For a cyclic module
+\(s=L,\ a=0\). For \(p=2\), Theorem~\ref{th:local} gives \(s\le L\),
+and in fact
+\[
+ \wedgep2 M\simeq S/I_1(d_1)\ \text{up to shift},\qquad a\le L/2.
+\]
+Wedging each column with the two basis vectors gives precisely the
+entry relations, and \(M/I_1(d_1)M\) is a sum of two shifted copies
+of the entry quotient. Thus for \(p\le2\) the left side of
+\eqref{eq:obstruction} is at most \(3L/2\) when two is invertible.
+In characteristic two it is at most \(2L\), while \(q'=s'>0\)
+by reduction modulo \(\mm\). Both are impossible. In particular
+every vector \((2,7,9,\beta_3,\beta_4,t)\) is excluded.
+
+At \(p=3\) and \(\chark k\ne2\) the strict inequality \(s+a<2L\)
+contradicts \eqref{eq:obstruction}. Apply these conclusions to \(M'\)
+to get the assertions for \(\beta_3\), since dualizing twice recovers
+\(M\) by the reversed resolutions.
+
+For the sum bound the only case to exclude is \(\beta_2=\beta_3=9\),
+by the bounds of nine. Both presentations would then have width
+five. Equation~\eqref{eq:other} in the two orientations forces
+\(s,s'\ge2L\). At either end with at most four generators this
+contradicts the cyclic calculation or Theorem~\ref{th:local}.
+The remaining individual bounds follow from nonvanishing and
+\(r_2,r_4\ge4\). This proves all assertions.
+\end{proof}
+
+\subsection{The three-row case in characteristic two}
+The inequality for the opposite end already eliminates small \(r_4\).
+To use a single row of full linear rank we need a lower bound for the
+symmetric square of the dual even when it has just two generators.
+
+\begin{lemma}\label{lem:layerslocal}
+For a finite-length \(R\)-module \(T\) with \(\ell T\ge10\),
+one has \(\ell\Sym^2 T\ge5\).
+\end{lemma}
+\begin{proof}
+Suppose \(\ell\Sym^2 T\le4\). Cyclicity would give \(\ell T\le4\),
+and three generators require six independent products modulo \(\dd\).
+There are thus two minimal generators. Write \(X_1'=\dd/\dd^2\),
+\(B=T/\dd T\) and use the dual of multiplication to put
+\[
+ W_1=(\dd T/\dd^2 T)^*\subset (X_1')^*\otimes B^*
+                         \simeq (X_1')^*\oplus(X_1')^*.
+\]
+In this proof stars are vector space duals. Let \(r_0=\dim W_1\)
+and let \(X,Y\) be its two projection images, with maps
+\(\pi_1,\pi_2\). The dual of
+\(\dd\Sym^2 T/\dd^2\Sym^2 T\) is
+\[
+             \{((a_1,b_1),(b_1,c_1)):(a_1,b_1),(b_1,c_1)\in W_1\}.
+\]
+Indeed modulo \(\dd^2\) the defining relations are the linear parts
+of the relations of \(T\) multiplied by each generator. A functional
+on the three product coordinates annihilates them exactly when both
+slices belong to \(W_1\), with no factor of two. The zeroth layer
+has dimension three. Taking the kernel of the difference of the
+two middle projections gives
+\begin{equation}\label{eq:twolayers}
+ 2r_0-\dim(X+Y)
+   =\dim\ker\pi_1+\dim\ker\pi_2+\dim(X\cap Y)\le1 .
+\end{equation}
+In particular \(r_0\le3\) since \(\dim X_1'=5\).
+
+A functional on \(\dd^2 T/\dd^3 T\) gives a pair of symmetric
+bilinear forms \(F',G'\) on \(X_1'\) by evaluating on two linear
+factors times each generator. This is injective by generation.
+For every \(x\in X_1'\) the slice
+\((F'(x,-),G'(x,-))\) belongs to \(W_1\) by multiplication from the
+preceding layer.
+
+If \(W_1\) has no nonzero decomposable tensor, both projections are
+injective. Hence the two forms have the same radical. By symmetry
+their images coincide with its annihilator and lie in \(X\cap Y\).
+This has dimension at most one. A nonzero slice in a common line
+would be decomposable, so both forms vanish.
+
+Otherwise choose the generator basis so \((a_1,0)\in W_1\) with
+\(a_1\ne0\). Equation~\eqref{eq:twolayers} yields
+\(\ker\pi_2=k(a_1,0)\), \(\ker\pi_1=0\), and \(X\cap Y=0\).
+On the annihilator of \(X\), symmetry forces \(F'(x,-)=0\), hence
+also \(G'(x,-)=0\) by injectivity of \(\pi_1\). On the annihilator
+of \(Y\), symmetry gives \(G'(x,-)=0\). These annihilators sum to
+\(X_1'\). Thus \(G'=0\), and the image of \(F'\) lies in \(ka_1\).
+By symmetry \(F'\) is a multiple of \(a_1\otimes a_1\).
+
+In either case \(\dd^2 T\) is cyclic or zero by Nakayama. If nonzero,
+some product \(hy\), \(h\in\dd^2\), \(y\in T\), generates it since
+such products span its one-dimensional top. Multiplication by \(h\)
+then surjects from \(T\) onto \(\dd^2 T\). Its symmetric square gives
+\(\ell\dd^2 T=\ell\Sym^2(\dd^2 T)\le4\). This forces
+\(\ell T\le2+3+4=9\), a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:frontier}
+Suppose \(\beta_2<10\). Then
+\[
+ (\beta_1,\beta_2,r_2,r_3)=(p+5,9,5,4),\qquad
+ p\ge\begin{cases}4&\chark k\ne2,\\3&\chark k=2.\end{cases}
+\]
+At \(p=3\), necessarily in characteristic two, every finite cover
+as in Lemma~\ref{lem:rees} satisfies
+\begin{equation}\label{eq:frontier}
+\begin{gathered}
+ r_4\ge7,\qquad t\ge2,\qquad c(D)\ge2,\qquad
+ s'\ge\binom{t+1}2c(M'),\\
+ 5\le s'\le s'+P_0=2(s-L)
+       \le4\ell\big(vD/(Rve_1+Rve_2)\big)\le4c(D)<4L/5
+\end{gathered}
+\end{equation}
+for a general basis. Every row combination of \(d_1\) has linear
+rank at most four, even over the algebraic closure. At \(p=4\)
+one must have \(r_4\ge6\) in every characteristic. All conclusions
+reverse for a failure of \(\beta_3\).
+\end{proposition}
+\begin{proof}
+The format and the lower bounds on \(p\) follow from the rank
+calculation and Theorem~\ref{th:ends}. At \(p=3\) use
+\eqref{eq:obstruction} with \(q=s,\ q'=s'\) and the three-row proof
+of Theorem~\ref{th:local}. Lemma~\ref{lem:eval} on quadrics gives
+the lower bound involving \(c(M')\). As \(L\ge15c(M)\ge15\),
+Lemma~\ref{lem:layerslocal} gives \(s'\ge5\), so \(c(D)\ge2\).
+Now \(s'<L\) excludes \(t=1\) and forces \(r_4\ge7\) by
+\eqref{eq:other}. In particular \(\beta_3\ge11\).
+
+If a row combination spans \(\dd/\dd^2\) by its entries, it does so
+with constant coefficients since the matrix is minimal. Seven general
+column combinations retain that rank, a nonempty open condition
+compatible with Lemma~\ref{lem:rees}. The resulting row ideal is
+\(\dd\) by Nakayama, contradicting \(c(D)\ge2\). This works also
+after any required field extension.
+
+At \(p=4\), the sum bound gives \(\beta_3=4+r_4\ge10\).
+In characteristic two one also has
+\(s'\le2(s-L)<5L/3\) by the local estimate, again forcing
+\(r_4\ge6\) by \eqref{eq:other}. Apply the argument to \(M'\)
+for the reversed statements.
+\end{proof}
+
+These are the restrictions of Theorem~\ref{th:main} independent
+of degrees. Neither the cubic comparison nor the sum bound decides
+the sign of \(s-L\) for three or more generators. In particular
+the unrestricted three-generator case in characteristic two is
+open in this argument.
+
+\subsection{Tests from a flag and a deleted column}
+The proof gives quantitative tests at higher row count. Suppose
+\(r_2=5,\ r_3=4\) and take any ordered basis \(e_1,\ldots,e_p\)
+for a finite cover. Put \(e=e_1\) and let \(l_i\), \(1\le i<p\),
+be the cyclic lengths for \(V_e\) on \(ve_2,\ldots,ve_p\).
+Set
+\[
+ B_v=\min\left\{
+   \ell\Sym^3(D/Re)-\ell V_e,\
+   \sum_{i=1}^{p-1}\left(\binom{i+1}2-1\right)l_i\right\}.
+\]
+Since \(D/Re\to V_e\) is onto, \eqref{eq:cubic} and
+\eqref{eq:flagcube} give \(s-L\le B_v\). For any flag of \(M\)
+put \(F_{\rm fl}=F_{\rm fl}(M)\). Using \eqref{eq:flag} as well in
+\eqref{eq:obstruction} gives the necessary tests
+\begin{equation}\label{eq:combined}
+\begin{array}{ll}
+ \chark k\ne2:& L+q'+P_0\le \min(B_v,F_{\rm fl})+F_{\rm fl},\\
+ \chark k=2:& s'+P_0\le2\min(B_v,F_{\rm fl}).
+\end{array}
+\end{equation}
+In the first line the last summand can be replaced by any upper
+bound on \(a\). In particular a general flag and \eqref{eq:strictrows}
+give
+\[
+ a\le\frac{p-2}{2}L+\frac p2 c(M)
+     \le\left(\frac{p-2}{2}+\frac{p}{2m_p}\right)L ,
+\]
+by averaging pairs among the first \(p-1\) factors and charging each
+remaining pair to the last. This gives \(37L/35\) for \(p=4\).
+In characteristic two even one \(e\) with
+\(\ell\Sym^3 V_e\le\ell V_e\), in particular with \(V_e\) cyclic,
+excludes the exceptional ranks.
+
+Already \eqref{eq:strictflag} at \(p=3\) forces \(q>q'\) by
+\eqref{eq:obstruction}. Thus if \(p=t=3\) both ends cannot fail, since
+the inequalities would reverse. More precisely, sort the three
+lengths of any flag as \(b\ge c\ge f\). Then
+\(F_{\rm fl}\le c+2f=L-(b-f)\), so \(q-q'\ge b-f+P_0\).
+
+\begin{proposition}\label{prop:deleted}
+For a width-five presentation, write \(K=K_0+Ry\subset F\) with
+\(y\) lifting the omitted column \(v\) in any finite cover.
+In \(\Sym^2 F\) let \(K_0K\) denote the span of the products, and put
+\[
+ b_v=\ell\big((Ry^2+K_0K)/K_0K\big).
+\]
+Then \(\ell W=\ell Rv-b_v\) and \(b_v\ge\ell Rv^2\), with the latter
+square in \(\Pow2D\).
+\end{proposition}
+\begin{proof}
+Products with a \(K_0\) factor in \(\Sym^2 K\) map injectively to
+\(\Sym^2 F\). Indeed lift an element in the kernel to \(H\otimes K\)
+using the free source \(H\) of the cover. Its image in \(H\otimes F\)
+is a cycle in position one of \(\LL_2\) for the cover. By
+Lemma~\ref{lem:strands} it is an alternating boundary. Such boundaries
+already belong to \(H\otimes K\) and vanish in \(\Sym^2 K\).
+Since \(H\) is free this proves injectivity. Quotienting out these
+products in source and target leaves the same kernel, by subtracting
+a product preimage from any lift. The new source is
+\(\Sym^2(K/K_0)\simeq Rv\) by cyclicity, and its image has length
+\(b_v\), finite since \(K_0=F\) off the closed point. Passing further
+to \(\Sym^2 F/K_0F=\Pow2D\) proves the inequality.
+\end{proof}
+
+Combining this with \eqref{eq:widentity} and \eqref{eq:recovery}
+gives
+\[
+ L_D-L-b_v\ge2L+q'-q+\ell D_3 .
+\]
+In the three-row case in characteristic two, \(s-L\le2c(D)\) thus
+requires \(L_D\ge2L-2c(D)+s'+\ell D_3+b_v\).
+The distinction between the two product submodules in the proposition
+is essential to this test.
+
+\section{The pencil of two rows}\label{sec:pencil}
+
+The cubic comparison proves \(s\le L\) for two rows without describing
+the difference. We now compute \(L-s\) as a splitting multiplicity
+on a projective line. This gives an independent proof of the
+two-generator assertion and some constraints on the opposite
+presentation. All twists in this section refer to the row parameter
+space. We forget the internal grading of \(S\)-modules.
+
+\subsection{The complex of row combinations}
+Let \(p\ge2\), \(n=p+5\), \(Y=\PP^{p-1}\) with coordinates \(u_i\),
+and \(\mathcal R=S\otimes_k\OO_Y\). On \(Y\) take the Koszul complex
+\[
+ \mathcal C_i=\mathcal R(-i)\otimes_k\wedgep i k^n,\qquad
+ \lambda_j=\sum_i u_i(d_1)_{ij},\qquad
+ \TT_i=\mathcal H_i(\mathcal C_\bullet)
+\]
+on the \(n\) forms \(\lambda_j\). On each chart the chosen row,
+normalized by a unit coordinate, can replace the corresponding
+original row. Expanding along it shows that its ideal contains all
+maximal minors of \(d_1\), hence a fixed power of \(\mm\). The ideal
+is proper at the origin by minimality. Exterior multiplication by
+a basis vector homotopes multiplication by the corresponding form
+to zero. Thus the homology sheaves are annihilated by that fixed
+power and are coherent over \(Y\).
+
+The relative form of the trace calculation in
+Section~\ref{sec:strands} gives
+\[
+ \mathcal E xt_{\mathcal R}^{5+h}(\TT_i,\mathcal R)
+       \simeq\mathcal E xt_Y^h(\TT_i,\OO_Y)
+\]
+and vanishing below five. Indeed quotient on each chart by the same
+five powers \(x_j^a\) killing the homologies. The truncated algebra
+is free over the chart ring and its top coefficient identifies its
+dual over that ring with itself. A free resolution over the truncated
+algebra is also locally free over the base. Adjunction after the
+regular-sequence shift of five proves the formula, compatibly on
+overlaps. Dualizing the Koszul complex by the exterior product,
+the two filtrations of the Hom complex give
+\begin{equation}\label{eq:rowdual}
+  E_2^{h,i}=\mathcal E xt_Y^h(\TT_i,\OO_Y)
+      \quad\Longrightarrow\quad\TT_{p-i-h}(n)
+\end{equation}
+with total degree \(i+h\). In particular \(\TT_i=0\) for \(i>p\).
+
+The two filtrations of the \v{C}ech complex of \(\mathcal C_\bullet(j)\)
+also give
+\begin{equation}\label{eq:rowhyper}
+ H^b(Y,\TT_i(j))\quad\Longrightarrow\quad
+                      \mathbb H_{i-b}(\mathcal C_\bullet(j)).
+\end{equation}
+Homology on affine intersections yields the displayed page. Taking
+cohomology of the terms first gives only rows zero and \(p-1\).
+For \(0\le j\le5\) their complexes are the lower and upper parts of
+\eqref{eq:strands} with \(\phi=d_1\), the latter reindexed by
+subtracting \(p-1\). Indeed \(H^0(\OO(j-i))\) is the free symmetric
+factor for \(i\le j\), and the dual of \(H^{p-1}(\OO(j-i))\) is
+the polynomial space of degree \(i-j-p\) for \(i\ge j+p\).
+Their ranges of total homological degrees are disjoint.
+
+The only possible differential between the two rows goes from the
+term with exterior index \(p+j\) to that with index \(j\), on the
+respective homologies. It is induced by the determinant join.
+Here are details fixing its coefficient in small characteristic.
+Represent the top class by \(1/(u_1\cdots u_p)\) and descend through
+the \(p-1\) intermediate \v{C}ech steps, using the monomial
+contractions on the coordinate cover. To compute the coefficient
+of a specified remaining wedge, first restrict to the subcomplex
+on the initial positions, then quotient out wedges missing any of
+the remaining positions. A discarded position cannot reappear.
+Thus exactly \(p\) positions are removed, once each. The coefficient
+is multilinear in their columns, with the shuffle sign from removing
+the positions. For a dependent set over a field, a change of basis
+in these positions makes one column zero, so the coefficient vanishes.
+For the coordinate columns the \(p\)-term Koszul complex on
+\(u_1,\ldots,u_p\) is sheaf exact and the two surviving groups are
+free of rank one, also over \(\mathbb Z\). The differential between
+them is an isomorphism, giving coefficient \(\pm1\).
+The computation on coordinate columns, extended by multilinearity
+over the integers, gives the determinant with the chosen orientation.
+It descends modulo the adjacent boundaries. This proves the claim
+over any coefficient ring.
+
+Consequently for \(0\le j\le5\) the total homology is that of
+\(\LL_j\), concentrated in degrees zero and one by
+Lemma~\ref{lem:strands}. For \(j\ge6\) the upper row disappears.
+In particular in every nonnegative twist
+\(\mathbb H_0(\mathcal C_\bullet(j))=\Pow jM\), with the maximal-minor
+convention at \(j=0\).
+
+On a line in \(Y\) apply the calculation to the \emph{restricted
+complex} itself. The chart argument and \eqref{eq:rowdual} still
+apply, with \(n\) unchanged and only \(h=0,1\). Thus the torsion-free
+quotients in indices \(i,p-i\) pair perfectly into \(\OO(-n)\),
+and the torsion in index \(i\), twisted by \(n\), is the first sheaf
+Ext into \(\OO\) of homology in index \(p-i-1\). The line gives
+a two-row projection with all \(p+5\) equations. For \(p>2\),
+index one pairs with \(p-1\), so the self-pairing used below is
+specific to two original rows.
+
+\subsection{A balanced alternating bundle}
+Take \(p=2\), \(n=7\). Write \(B=\TT_0/\mathrm{tors}\),
+\(V=\TT_1/\mathrm{tors}\), \(b=\rank B>0\). Equation~\eqref{eq:rowdual}
+has only two columns and gives
+\begin{equation}\label{eq:pencilpair}
+ \TT_2(7)\simeq B^*,\qquad
+ 0\to\mathcal E xt^1_Y(\TT_0,\OO_Y)\to\TT_1(7)\to V^*\to0 .
+\end{equation}
+The first Ext term is torsion, hence \(V\) carries a perfect
+\(S\)-balanced pairing into \(\OO(-7)\). This pairing is alternating,
+and in fact \(\langle fz,z\rangle=0\) for \(f\in S\), including
+in characteristic two. To see this it suffices to pass to the
+generic point. There the duality is induced by Koszul multiplication
+of cycles and evaluation of the degree-two homology against the unit
+of degree zero. Indeed multiplying chains by a degree-one cycle
+\(w\) gives a map of complexes with the degree shift and its sign.
+Precomposing the complementary-wedge functional of \(z\) with this
+map gives the functional of \(zw\), up to the fixed orientation.
+Naturality of the single surviving Ext row identifies its value at
+the unit with the value of \(z\) on \(w\). Balance follows by moving
+scalars across the product. The exterior square of a degree-one
+vector is zero, proving the claimed diagonal vanishing.
+
+We have \(\rank V=2b\). Over the function field at the origin choose
+five combinations of the seven forms which are parameters and extend
+the combinations to a basis. At each step the full ideal is primary
+and avoids the associated primes of the positive-dimensional
+Cohen--Macaulay quotient, so a general combination works. Resolving
+the parameters first leaves the Koszul complex of two elements over
+the Artinian quotient. Its Euler characteristic is zero since its
+chain lengths have ratio \(1:2:1\), and the outer homology lengths
+are \(b,b\) by \eqref{eq:pencilpair}.
+
+Write \(V=\bigoplus_c\OO(-c)^{\delta_c}\), so
+\(\delta_c=\delta_{7-c}\). Recall the splitting argument on a line.
+Choose a maximal \(d_0\) admitting a nonzero map
+\(\OO(d_0)\to V\), using generation after twisting \(V\) and its
+dual for existence and boundedness. Saturation can only raise the
+degree, so the quotient is a bundle. It splits by induction. Twisting
+the sequence by \(-d_0-1\) and using \(H^1(\OO(-1))=0\) shows every
+quotient summand has degree at most \(d_0\). The extension classes
+therefore vanish. The multiplicities are recovered by differences
+of section dimensions. Since \(B\) is generated by the images of
+polynomials in \(S\), its summand degrees are nonnegative.
+
+\begin{proposition}\label{prop:pencil}
+Put \(\ell_j=\ell\Pow jM\) for \(j\ge0\). For every \(j\ge0\),
+\begin{align}
+ \ell_j&=h^0(\TT_0(j))+\sum_c\delta_c(c-j-1)_+,\label{eq:pencilall}\\
+ \ell_j-\ell_{j+1}&=\sum_{c\ge j+2}\delta_c-b,\qquad
+ \delta_{j+2}=\ell_j-2\ell_{j+1}+\ell_{j+2}.\label{eq:seconddiff}
+\end{align}
+In particular
+\begin{equation}\label{eq:defect}
+         \ell_0-L=\delta_2+\delta_3,\qquad L-s=\delta_3=\delta_4\ge0.
+\end{equation}
+Here \(x_+=\max(x,0)\).
+\end{proposition}
+\begin{proof}
+No higher differential can connect the two columns of
+\eqref{eq:rowhyper} on the line. Since torsion sheaves have no first
+cohomology, the resulting sequences are
+\begin{equation}\label{eq:pencilseq}
+\begin{aligned}
+ 0&\to H^1(V(j))\to\Pow jM\to H^0(\TT_0(j))\to0,\\
+ 0&\to H^1(\TT_2(j))\to\mathbb H_1(\mathcal C_\bullet(j))
+                 \to H^0(\TT_1(j))\to0 .
+\end{aligned}
+\end{equation}
+In the first line \(h^0(\TT_0(j))\) grows by \(b\) per twist for
+\(j\ge0\), since the torsion contributes a constant and \(B\) has
+nonnegative degrees. Computing the first cohomology of the split
+summands gives \eqref{eq:pencilall} and both differences. As
+\(\sum_{c\ge4}\delta_c=b\) by reflection, the first two differences
+give \eqref{eq:defect}.
+\end{proof}
+
+This supplies the input \(s\le L\) in the two-row proof of
+Theorem~\ref{th:ends} independently of cubic duality. Indeed
+\(s+q\le3L/2\) when two is invertible and \(2s\le2L<2L+s'\)
+otherwise. At \(j=1\) the first term of the second line of
+\eqref{eq:pencilseq} is \(H^0(B(4))^\vee\) by duality on the line,
+and its middle term is \(\ker d_1/\mathrm{BR}_2\). Thus the generator
+number of the middle term bounds that of \(H^0(\TT_1(1))\).
+The submodule on the left need not satisfy the same generator bound.
+
+\subsection{The canonical Lagrangian and the opposite end}
+Put \(\delta=L-s\). In \(V(4)\) denote by \(\mathcal F_{\ge j}\)
+the sum of summands of degree at least \(j\). It is intrinsic since it equals the evaluation image after twisting by \(-j\) and twisting
+back. In particular all these subbundles are \(S\)-invariant.
+Put \(\mathcal F=\mathcal F_{\ge0}\) and
+\(\mathcal A=\mathcal F_{\ge1}\). The pairing now takes values
+in \(\OO(1)\). Degrees adding to more than one pair to zero.
+Complementary ranks from \(\delta_c=\delta_{7-c}\) therefore give
+\[
+ \mathcal F^\perp=\mathcal F_{\ge2}\ \subset\
+ \mathcal A=\mathcal A^\perp\ \subset\ \mathcal F,\qquad
+              \text{of ranks }b-\delta,\ b,\ b+\delta .
+\]
+Thus \(\mathcal A\) is a canonical Lagrangian. With
+\(\mathcal P=\mathcal F/\mathcal F^\perp\) and
+\(\mathcal A_1=\mathcal A/\mathcal F^\perp\), we have
+\[
+ \mathcal P/\mathcal A_1=W_0\otimes_k\OO,\qquad
+ \mathcal A_1=W_0^\vee\otimes_k\OO(1),\qquad \dim_k W_0=\delta .
+\]
+The action on the trivial bundle is constant, and the perfect induced
+pairing on \(\mathcal P\) gives the dual action on \(\mathcal A_1\).
+At the two coordinate points the corresponding row ideal kills the
+fiber by the Koszul homotopies. Thus \(J_{\rm ent}=I_1(d_1)\) kills
+both coefficient spaces. Dualizing the first sequence of
+\eqref{eq:pencilseq} at \(j=1\), using \(V^*=V(7)\) and the line's
+canonical twist \(-2\), gives surjections and an exact sequence
+\[
+\begin{gathered}
+ M'\twoheadrightarrow H^0(V(4))=H^0(\mathcal F)
+          \twoheadrightarrow U_0=H^0(\mathcal P),\\
+ 0\longrightarrow W_0^\vee\otimes k^2\longrightarrow U_0
+       \longrightarrow W_0\longrightarrow0,\qquad J_{\rm ent}^2U_0=0.
+\end{gathered}
+\]
+Here \(H^1(\mathcal F^\perp)=H^1(\mathcal A_1)=0\).
+The section pairing into \(k^2\) is balanced with zero radical,
+since \(\mathcal P\) is generated, and kills \((fz,z)\) for all \(f\).
+
+For \(\delta>0\), let \(A_W=S/\Ann W_0\). Then
+\begin{equation}\label{eq:paired}
+ q'\ge\ell\Qop(U_0)\ge
+ \max\left\{\left\lceil3\delta/t\right\rceil,\
+                  \ell\Qop(W_0)+2\ell A_W\right\}.
+\end{equation}
+Indeed the alternating pairing factors through the exterior square,
+and in characteristic two also through the symmetric square.
+Products with any \(t\) generators of \(U_0\), allowing zeros, embed
+\(U_0\) into \(t\) copies of \(\Qop(U_0)\) by zero radical.
+For the second estimate the kernel of
+\(\Qop(U_0)\to\Qop(W_0)\) is spanned by products with one entry
+in \(W_0^\vee\otimes k^2\). On such products the map sending a pair
+\(z,w\) to the functional \(f\mapsto\langle fz,w\rangle\) factors
+through \(A_W\) by balance. It descends to products by the diagonal
+vanishing and symmetry in characteristic two. Its image contains
+both copies of \(A_W^\vee\), since the matrix coefficients of the
+faithful action \(A_W\hookrightarrow\End_k W_0\) span the full dual
+and the two linear coordinates can be chosen independently.
+This proves \eqref{eq:paired}.
+
+\subsection{Two-point evaluation and base change}
+Take two distinct general points over an algebraic closure with
+fibers \(F^{(i)}\) of \(\mathcal F\) and row ideals \(J_i\).
+Let \(Q_{12}\) be the image of sections at the pair and
+\(T_{\rm ent}=S/J_{\rm ent}\). Then
+\begin{equation}\label{eq:twopoints}
+\begin{aligned}
+ Q_{12}&=F^{(1)}\times_{W_0}F^{(2)},\\
+ Q_{12}\otimes T_{\rm ent}
+   &=(F^{(1)}\otimes T_{\rm ent})\times_{W_0}
+                                    (F^{(2)}\otimes T_{\rm ent}).
+\end{aligned}
+\end{equation}
+For the first equality lift the common constant and interpolate the
+remaining two values in \(\mathcal A\), using \(H^1(\mathcal A(-2))=0\).
+For the second, \(J_{\rm ent}=J_1+J_2\) and \(J_iF^{(i)}=0\).
+Each projection from \(Q_{12}\) is onto. Multiplication by \(J_2\)
+therefore gives \(J_{\rm ent}F^{(1)}\oplus0\), and multiplication
+by \(J_1\) gives \(0\oplus J_{\rm ent}F^{(2)}\). Dividing by their
+sum proves the base change directly. This argument uses the two
+row ideals separately, since tensoring need not preserve a kernel.
+
+It follows that \(q'\) dominates the length of \(\Qop\) applied to
+either module in \eqref{eq:twopoints} or to either fiber. For
+\(h=\dim_k Q_{12}/\mm Q_{12}\) this gives at least \(\binom h2\),
+or \(\binom{h+1}2\) in characteristic two. At any \(j\) distinct
+points a summand of degree \(i\ge0\) contributes
+\(\min(j,i+1)\) by polynomial interpolation. The image is the
+quotient by sections vanishing on that divisor and contains all
+independent values in the cutoff \(\mathcal F_{\ge j-1}\).
+
+At general points the fibers of \(V\) are the first Koszul homologies
+of the specialized lists. On the open where all homologies are locally
+free this follows from reduction by a local parameter on the complex,
+since the preceding homology has no parameter torsion. The same
+argument gives row colength \(b\). If \(\delta>0\) a general fiber
+of \(\mathcal F\) has length \(b+\delta>b\) and is killed by that
+row ideal, so \(t\ge2\). If \(\delta=0\) then
+\(\mathcal F=\mathcal F_{\ge2}\), and three independent general
+fibers imply \(t\ge3\). When also \(t\le5\), those fibers are cyclic since the generator number is constant on a dense open by the rank of
+the action matrix, and three noncyclic fibers would need at least
+six generators. Each is the corresponding row algebra by length.
+The three pairwise tensor products are direct summands of either
+square of the direct sum and have length \(\ell T_{\rm ent}\)
+each. Hence \(q'\ge3\ell T_{\rm ent}\).
+
+\section{Further tests for width five}\label{sec:more}
+
+Two additional ways of using a cover are useful for larger matrices.
+A parameter ideal measures how far the omitted column persists under
+multiplication. In the graded case overlapping sets of columns can
+force many second syzygies before the largest relation degree.
+
+\subsection{A Koszul rank estimate}
+Let \(J=(w_1,\ldots,w_5)\) be a parameter ideal of \(R=S_{\mm}\).
+For \(m_0\ge2\) put
+\[
+ c_d=5\binom{d+3}4-\binom{d+4}4,\qquad
+ \Delta_{m_0}=\sum_{d=2}^{m_0}\frac{3c_d}{2(d+1)} .
+\]
+\begin{lemma}\label{lem:weights}
+Suppose \(J^{m_0}T=0\) for a finite-length \(R\)-module \(T\).
+Let \(R_i(T)\) be the \(k\)-rank of the differential out of
+position \(i\) in the Koszul complex of \(w_1,\ldots,w_5\) on \(T\),
+and put \(v_0=\ell(T/JT)\). There are integers \(n_d\) such that
+\begin{equation}\label{eq:weights}
+ R_2(T)=\sum_{d=2}^{m_0}n_d,\qquad 0\le n_d\le c_dv_0,\qquad
+ R_3(T)\ge\sum_{d=2}^{m_0}\frac{3d}{2(d+1)}n_d .
+\end{equation}
+\end{lemma}
+\begin{proof}
+With \(Y_i\) acting by \(w_i\), the module \(T\) is a quotient
+of \(v_0\) copies of \(k[Y_1,\ldots,Y_5]/(Y)^{m_0}\). Lift a
+\(k\)-basis modulo \(JT\) and expand successively until \(J^{m_0}T=0\).
+The dual Koszul differential is \(\sum_j w_j^*\otimes(e_j\wedge-)\).
+Its images \(U_i\) in exterior degree \(i\) embed in the corresponding
+images for the copies of the truncation and are stable under exterior
+multiplication in the sense \(e_j\wedge U_i\subset U_{i+1}\).
+Their dimensions are \(R_i(T)\).
+
+In each copy give a dual monomial of exponent \(\gamma\) times a
+wedge indexed by \(I\) weight \(\gamma+\mathbf1_I\).
+The dual differential preserves weight. Order by copy and then by
+lexicographic weight, and take the leading subspace at each position by projecting vectors having no higher components to that position.
+These are successive filtration quotients, so their dimensions sum
+to the original dimension. Wedging by \(e_j\) maps a leading
+subspace into the next one at weight increased by \(\mathbf1_j\),
+since this translation preserves the order.
+
+Consider a weight \(\alpha\) of \(U_2\) in one copy, with support
+\(D_\alpha\) and total \(d=|\alpha|\). Then \(2\le d\le m_0\)
+since the input has exterior degree one. At this weight the containing
+image for the truncation identifies with
+\[
+      k^{D_\alpha}/k\eta,\qquad \eta=\sum_{j\in D_\alpha}e_j ,
+\]
+by wedging with \(\eta\). Indeed the dual monomial actions remove
+one variable with coefficient one. Summing the dimensions
+\(|D_\alpha|-1\) over total degree \(d\) counts degree-\(d\)
+monomials with a marked positive index less the number of monomials,
+giving \(c_d\). Let \(n_d\) be the sum of the actual leading
+dimensions in that degree over the copies. This proves the first
+two assertions.
+
+For a leading subspace \(W_\alpha\) of dimension \(b\) in the
+displayed quotient, multiplication by \(e_j\) has kernel dimension
+\(k_j=\dim(W_\alpha\cap k\bar e_j)\) for \(j\in D_\alpha\), and
+zero otherwise. At the target \(\beta=\alpha+\mathbf1_j\) the
+containing third image identifies with
+\[
+ \wedgep2\left(k^{D_\beta}/k\sum_{i\in D_\beta} e_i\right).
+\]
+The incoming subspace consists of multiples of \(\bar e_j\).
+This holds also for a new index since
+\(e_j\wedge(\eta+e_j)=e_j\wedge\eta\). To bound the overlap at
+\(\beta\), omit one \(h\in D_\beta\) to obtain a basis of the
+quotient. Order its basis pairs. For \(j\ne h\) each leading pair
+of the incoming space contains \(j\) and is a leading pair of the
+target subspace, by inclusion. A pair can occur for at most two
+such indices. Thus the sum of incoming dimensions excluding \(h\)
+is at most twice the target dimension.
+
+Average the omission with probabilities \(\beta_h/(d+1)\). After
+division by two the contribution from \(\alpha\) is at least
+\[
+ \sum_{j=1}^5\frac{d-\alpha_j}{2(d+1)}(b-k_j)
+                    \ \ge\ \frac{3d}{2(d+1)}b .
+\]
+Indeed the five numerators sum to \(4d\). When \(b>0\), every proper
+subset of the coordinate vectors of the support is independent in
+the quotient. If only a proper subset lies in \(W_\alpha\), the
+weighted loss is at most \(db\). If all lie there, then
+\(b=|D_\alpha|-1\) and the loss is exactly \(db\), also when the
+support has size two. The case \(b=0\) is immediate. Summation proves
+\eqref{eq:weights}.
+\end{proof}
+
+For the full truncation the bound is attained. At each target the
+incoming subspaces other than the omitted one contain all basis
+pairs involving their respective indices, so every basis pair is
+counted twice. In particular the loss \(\Delta_{m_0}v_0\) in
+\(\tfrac32 R_2(T)-R_3(T)\) cannot be decreased using just this
+rank comparison.
+
+\subsection{The parameter-ideal criterion}
+Assume a minimal width-five presentation over \(R\) has all entries
+in \(J\). After a possible field extension and invertible column
+change, let \(D\) be a finite width-four cover and \(A_0=Rv\) its
+cyclic kernel. Put
+\[
+ u=\ell(R/J),\quad y=\ell A_0/u,\quad
+ \eta=\ell(A_0/JA_0)/u\le1,\quad x=\beta_2-1,\quad C_p=\binom{p+4}3 .
+\]
+The bound on \(\eta\) uses cyclicity.
+
+\begin{theorem}\label{th:nilpotent}
+If \(J^{m_0}A_0=0\) with \(m_0\ge2\), then
+\begin{align}
+ C_p&\le\tfrac52 x+\Delta_{m_0}\eta,\label{eq:nilfirst}\\
+ C_p&\le\left(1+\frac{3m_0}{2(m_0+1)}\right)x+\frac{6y}{m_0+1}
+ +\left(\Delta_{m_0}-\frac{3}{2(m_0+1)}
+                   \sum_{d=2}^{m_0}c_d\right)\eta .\label{eq:nilsecond}
+\end{align}
+In particular, \(J^6A_0=0\) implies \(\beta_2\ge10\) for every
+\(p\ge8\). For \(p=7\) and the same nilpotence either
+\(\eta<58/79\) or \(6y+184\eta<1027\) suffices. The latter holds
+in particular for \(y<281/2\).
+\end{theorem}
+\begin{proof}
+Write \(\overline R=R/J\), \(r_i^0=R_i(A_0)/u\). We first prove
+\begin{equation}\label{eq:partialEuler}
+                 4y-r_2^0\le x,\qquad C_p\le x+6y-r_3^0 .
+\end{equation}
+Use lengths in units of \(u\) in the long exact Tor sequence of
+\(0\to A_0\to D\to M\to0\) against \(\overline R\).
+Put \(b=\ell\im(d_2\otimes\overline R)/u\). The map on zeroth
+Tor from \(D\) to \(M\) is an isomorphism. The first Tor lengths
+of \(D,M\) are \(p+4,p+5-b\), since every differential in
+\(\LL_1\) of the cover has entries in \(J\). Hence the map from
+first Tor of \(A_0\) has image length \(b+\eta-1\) and kernel
+length at most \(\beta_2-b\), the latter by bounding second Tor
+of \(M\). The parameters form a regular sequence, so the Koszul
+resolution of \(\overline R\) gives first Tor length
+\(5y-(y-\eta)-r_2^0\) for \(A_0\). This proves the first inequality.
+
+Let \(X(T)\) denote the normalized alternating sum of Tor lengths
+through position two starting with plus at zero. It is the corresponding
+sum of chain lengths minus the normalized image length from position
+three. Consequently
+\[
+ X(D)=C_p-4,\qquad X(M)\le\beta_2-5,\qquad X(A_0)=6y-r_3^0 .
+\]
+Exactness gives \(X(M)=X(D)-X(A_0)\) plus the normalized kernel
+length at \(\Tor_2^R(A_0,\overline R)\). This proves the second
+inequality of \eqref{eq:partialEuler}.
+
+For \(\lambda=3/2\) or \(3m_0/(2(m_0+1))\), all coefficients
+\(\lambda-3d/(2(d+1))\) are nonnegative. Thus
+\[
+ C_p\le (1+\lambda)x+(6-4\lambda)y+
+       (\lambda r_2^0-r_3^0)
+ \le (1+\lambda)x+(6-4\lambda)y+
+       \eta\sum_{d=2}^{m_0}\left(\lambda-\frac{3d}{2(d+1)}\right)c_d
+\]
+by \eqref{eq:partialEuler} and Lemma~\ref{lem:weights}.
+These are the two asserted bounds. For \(m_0=6\) one has
+\(\sum c_d=799\), \(\Delta_6=395/2\), and the second correction
+is \(184/7\). If \(x\le8\), then
+\(C_p\le20+395\eta/2\) and \(7C_p\le128+6y+184\eta\).
+Now \(C_8=220\), \(C_7=165\), giving the thresholds.
+\end{proof}
+
+One useful first-order hypothesis is that the matrix of entries
+in \(J/\dd J\), read as linear forms in five variables using the
+given parameters, has full row rank at each geometric projective
+point. In this case general \(p+4\) combinations retain full rank.
+Indeed a point and a projective row functional vary in dimension
+\(p+3\), while the vanishing on the chosen columns imposes \(p+4\)
+independent conditions. The resulting linear matrix has maximal
+minors forming a basis in degree \(p\). Its complex \(\LL_0\) is
+minimal and exact in positive degrees by Lemma~\ref{lem:strands},
+so the \(\binom{p+4}p\) minors are independent and the count is
+exact. Lifting to \(J^p/\dd J^p\) and applying Nakayama gives
+\(I_p(\phi)=J^p\) for the chosen cover matrix. Thus \(J^pD=0\)
+and \(A_0\subset JD\), so \(J^{p-1}A_0=0\). At \(p=7\) this gives
+the required exponent for the two thresholds. For larger \(p\)
+this argument alone does not give exponent six.
+
+\subsection{Overlapping sets of columns}
+Return to the graded presentation of width five, with generator
+degrees \(g_i\) and column degrees \(a_1\le\cdots\le a_n\),
+\(n=p+5\). Let \(C_*\) consist of the first \(p+4\) columns and
+\(H_*\) of the first \(p+2\). For a submatrix \(H\subset C_*\)
+with at least \(p\) columns put
+\[
+ T(H)=\sum_{\text{largest }p\text{ degrees in }H}a_i
+                 +a_{p+4}-\sum_i g_i,\qquad
+ D_*=\sum_{i=1}^{p+4}a_i-\sum_i g_i .
+\]
+Write \(T_*=T(H_*)=\sum_{i=3}^{p+2}a_i+a_{p+4}-\sum_i g_i\)
+and let \(N_2(T)\) count shifts of \(F_2\) at most \(T\).
+
+\begin{proposition}\label{prop:overlap}
+One has \(N_2(T_*)\ge5\). If \(T_*\le a_n\), either of the
+following hypotheses implies \(\beta_2\ge10\).
+\begin{enumerate}
+ \item \(I_p(H_*)\) has height at least three.
+ \item The cokernel of \(C_*\) has finite length.
+\end{enumerate}
+More generally the first condition may be replaced by a family
+of submatrices \(H\subset C_*\) with \(T(H)\le a_n\) whose
+rank-drop loci have common intersection of codimension at least
+three. If \(T_*\le a_n\) and \(\beta_2=9\), there are exactly five
+low shifts \(b_1'\le\cdots\le b_5'\) at most \(T_*\), and
+\begin{equation}\label{eq:prefixrel}
+                   \sum_{i=1}^5 b_i'-D_*>b_2' .
+\end{equation}
+\end{proposition}
+\begin{proof}
+First the maximal minors of the prefix of size \(p+j\), for
+\(j=2,4\), have height at least \(j\). To see this put \(g=\max g_i\).
+The corresponding row ideal is primary since it contains all
+maximal minors, and its nonzero entries have positive degree.
+At least five column degrees therefore exceed \(g\), including the
+omitted \(5-j\) degrees. On the projective bundle of line quotients
+of \(\FF_0(g)\) consider the incidence where the prefix maps to zero.
+Each remaining column is a section of the tautological quotient
+twisted up by \(a_i-g>0\). These lines are ample since the evaluation
+of the generated bundle embeds its projective bundle into the product
+of \(X\) and a projective space, where the lines restrict from
+positive bidegrees. The sections have no common zero. On a
+positive-dimensional projective integral variety a section of an
+ample line must vanish somewhere, by restriction to a curve, and
+each cut lowers dimension by at most one until the locus is empty.
+Thus the incidence has dimension at most \(4-j\). Project to \(X\)
+and take cones to obtain the height assertion.
+
+Where a minor of \(H\) is a unit, adjoining each remaining column
+of \(C_*\) to its \(p\) pivot columns gives by determinant expansion
+a basis of the prefix kernel. The corresponding homogeneous vectors
+have degrees at most \(T(H)\). Thus the span of all syzygies through
+this degree contains the prefix kernel there. For \(H_*\) this
+includes a space of generic rank four. If there were just four low
+generators, they would span exactly the rational prefix kernel,
+so each would lie in the prefix coordinates. They would generate
+this kernel in codimension one. For any polynomial kernel vector
+the coefficients in this rational basis then lie in every height-one
+localization, hence in \(S\) by factoriality. This would give the
+nonzero prefix cokernel a free resolution of length two despite
+support of codimension at least four. At a minimal support prime
+it has nonzero top Ext, by the regular local Koszul resolution of
+the residue field and a composition series. This is impossible.
+The argument also gives five generators at the largest threshold
+of the stated family, since generation still holds in codimension one.
+
+Under the separation assumption, minimality puts every low syzygy
+in the prefix coordinates since a coefficient in the last coordinate
+would have degree at most zero. At least four further generators are
+needed. Indeed the last row of \(d_2\) vanishes on a projective
+fiber exactly when deleting the last column drops rank, by split
+exactness on fibers. Its ideal therefore has height at least four
+and is proper by minimality. In the finite-cokernel case its height
+is five, proving the second criterion.
+
+Suppose only five low generators occur. Their span \(U_*\) has rank
+four and a free presentation with one relation. Indeed a rational
+line intersects a free module over this factorial ring in a free
+rank-one submodule, by clearing denominators and removing the common
+divisor. When the common bad locus has codimension at least three,
+the quotient of the prefix kernel by \(U_*\) is supported in at
+least that codimension. At a minimal prime of a nonzero quotient
+the depth of \(U_*\) is at least two by its length-one resolution.
+The prefix kernel is torsion-free, so the depth lemma gives positive
+depth to the quotient, contradicting finite length there. Equality
+with the prefix kernel would give the prefix cokernel a resolution
+of length at most three, again impossible. This proves the first
+criterion and its family form.
+
+At height two the count still forces exactly five low generators if
+\(\beta_2=9\). The determinant of the prefix kernel in codimension
+one is \(S(-D_*)\), using the determinant of the source and target
+there. If the single primitive relation has degree \(b\), the
+presentation of \(U_*\) gives determinant of degree
+\(b-\sum_i b_i'\). These determinant lines agree since they agree
+in codimension one, taking double duals. Thus \(b=\sum_i b_i'-D_*\).
+The relation uses at least two nonzero entries and both have positive
+degree by minimality, proving \eqref{eq:prefixrel}.
+\end{proof}
+
+For example, let \(p\ge3\), take generator degrees zero and column
+degrees \(1\) repeated \(p+2\) times followed by \(r_0,r_0,p+r_0\),
+where \(r_0\ge3\). The threshold \(p+r_0\) improves on the sum
+\(p-1+2r_0\) of the largest \(p+1\) degrees of the prefix.
+General first \(p+4\) columns over an infinite field give a finite
+cover, by the same point and functional count as above. Its last
+shift is \(p+2+2r_0\) by \eqref{eq:br}. Top Koszul homology identifies
+the highest nonzero layer as \(p+2r_0-3\). Generation in degree zero
+precludes a gap before that layer, so a nonzero class of degree
+\(p+r_0\) exists and a lift supplies a last minimal column.
+This gives examples with unbounded dispersion of the first degrees.
+
+\subsection{Images over the entry quotient}
+Let \(T_{\rm ent}=S/I_1(d_1)\) and
+\(\epsilon_i=\ell\im(d_i\otimes T_{\rm ent})\). Since
+\(M\to M\otimes T_{\rm ent}\) surjects onto \(p\) shifted copies
+of \(T_{\rm ent}\), the induced surjections on images give
+\[
+               \ell D_2+\ell D_3\ge p(\epsilon_2+\epsilon_3).
+\]
+Both vanishing and strict positivity of \(\epsilon_2\) are possible.
+For two rows take the six columns \(x_i e_1+x_{i-1}e_2\),
+\(1\le i\le6\), with \(x_0=x_6=0\), then append \(x_2e_1\).
+The first nonzero coordinate gives full row rank away from the
+origin and all seven columns are independent in their common degree.
+Replace all variables by their \(h\)-th powers, \(h\ge1\). The
+extension is free on monomials of individual exponents below \(h\).
+Thus the pulled-back minimal resolution has all positive differentials
+zero modulo the entries, of colength \(h^5\).
+
+Instead square the variables in the first six columns and append
+\(x_1x_2e_1\). The same rank and independence arguments apply.
+The entry algebra \(S/(x_i^2\ (1\le i\le5),x_1x_2)\) has length
+\(24\). In the relation coordinates the syzygy
+\(x_2\mathbf e_1-x_1\mathbf e_7\) survives over this algebra.
+Its two entries have common annihilator \((x_1,x_2)\) there,
+so its span has length eight and \(\epsilon_2\ge8\).
 
 \section{A cover and inequalities for the shifts}\label{sec:cover}
 
-From here through Section~\ref{sec:two} we study the possible
-exception
+We now use degrees in both the cover and the exterior-square
+inequality. Through Section~\ref{sec:two} we use only the preliminary
+reduction
 \begin{equation}\label{eq:residual}
              p\ge2,\qquad \beta_1=p+5,\qquad \beta_2=9,\qquad r=4 .
 \end{equation}
-Normalize the generator degrees \(g_i\) by \(\min_i g_i=0\)
+This keeps the degree argument independent of the restrictions on
+\(p\) in Theorem~\ref{th:ends}. In these degree estimates \(a\)
+denotes a degree scale and a moment subscript \(s\) denotes its
+order. Normalize the generator degrees \(g_i\) by \(\min_i g_i=0\)
 and order the relation degrees \(a_1\le\cdots\le a_{p+5}\).
 There are two useful upper bounds for the Hilbert function. One comes
 from a larger module with an explicit resolution. The other uses
@@ -1051,7 +2732,15 @@ presentation approaches the common degrees, the first alternative
 of \eqref{eq:test2} proves stability here as well.
 
 
-\section{Two generators}\label{sec:two}
+\section{Reflection near common degrees for two generators}\label{sec:two}
+
+Theorem~\ref{th:ends} already settles this case for arbitrary shifts.
+The following independent argument explains what can be recovered
+from degrees alone near the common-degree point. The eighteenth
+moment loses too much at \(p=2\). Instead we test the reflection
+at its center and compare fourth moments of the second shifts.
+The resulting subdivision will also be used in
+Section~\ref{sec:short}.
 
 Suppose \eqref{eq:residual} holds with two generators of degree
 zero and seven relations of degree \(a\). Use \(a\) as unit and
@@ -1063,12 +2752,12 @@ in anticipation of a limit.
 Subtracting one from the shifts in \(A\) gives the signed list
 \[
  \mathcal X=\sum_{i=1}^9[t_i]+2[-1]-7[0],\qquad
- x=\sum_i t_i,\quad u=\frac{x-2}{4},\quad t=\sum_i t_i^2 .
+ x=\sum_i t_i,\quad u=\frac{x-2}{4},\quad \tau_2=\sum_i t_i^2 .
 \]
 Its mass is four and its mean is \(u\). Denote its centered power
 sums of orders two, three and four by \(c,q_3,w_4\), respectively.
 Here \(c\) is a moment, with the ring dimension fixed at five.
-Thus \(t=c+4u^2-2\) and the normalized determinant degree is
+Thus \(\tau_2=c+4u^2-2\) and the normalized determinant degree is
 \(4(u+1)\). We bound \(w_4\) from above by reflection, and from
 below using the variance of the squares of the nine displacements.
 
@@ -1139,9 +2828,9 @@ On \(0\le y\le5\), differentiation gives \((1+y)(5-y)^2\le32\), and
 \]
 Consequently \(875\le32(45-x)\), whence \(u\le4\), and
 \begin{equation}\label{eq:g}
- g=\frac{187}{16}(5x-t)+\frac{153}{32}(45-x)-432\ge0 .
+ g=\frac{187}{16}(5x-\tau_2)+\frac{153}{32}(45-x)-432\ge0 .
 \end{equation}
-Now \(t\ge x^2/9\) gives \(c\ge-27\) on the stated interval.
+Now \(\tau_2\ge x^2/9\) gives \(c\ge-27\) on the stated interval.
 Solving \eqref{eq:g} for \(c\) gives a concave quadratic upper
 bound in \(u\) with maximum \(112763/8228<15\).
 \end{proof}
@@ -1188,7 +2877,7 @@ over \(v^2\ge0\). Then use \(v=1\) separately. This gives
 To compare the last two moments put
 \[
 \begin{aligned}
- V&=t-x^2/9, &Y&=t-2ux+9u^2,\\
+ V&=\tau_2-x^2/9, &Y&=\tau_2-2ux+9u^2,\\
  R&=2(u+1)^4-7u^4+Y^2/9,&
  Z_0&=-2(u+1)^3+7u^3+(x-9u)Y/9 .
 \end{aligned}
@@ -1462,7 +3151,7 @@ and the symmetric characters \(\hs_l(v)\) those of
 \(\prod_j(1-z^jt)^{-n_j}\). In particular \(e_2=\lambda\) and
 \(\hs_2=\sigma\). Define the two corrections and a scalar by
 \[
- R_f=G(V^*)-a^*/P,\qquad R_b=G(V)-b/P,\qquad
+ R_f=H_0(V^*)-a^*/P,\qquad R_b=H_0(V)-b/P,\qquad
  \partial\Phi=\left.\frac{a-b}{P}\right|_{z=1}.
 \]
 These differences have finite support in degree. Indeed the filtration
@@ -1476,8 +3165,8 @@ vanishes and in sufficiently low degrees sections vanish. The same
 reasoning applies to duals. In particular \((a-b)/P\) is regular at
 one. Formula \eqref{eq:sectiondual} gives
 \begin{equation}\label{eq:operation}
- s(V)=R_b+z^{-5}R_f^*-(a-b)/P,\qquad
- s(V)(1)=R_f(1)+R_b(1)-\partial\Phi.
+ \coh(V)=R_b+z^{-5}R_f^*-(a-b)/P,\qquad
+ \coh(V)(1)=R_f(1)+R_b(1)-\partial\Phi.
 \end{equation}
 The first correction can be obtained on the punctured spectrum from
 \(\coker(F_1^\vee\to F_2^\vee)\) using the operation
@@ -1543,7 +3232,7 @@ of character \(v e_2(v)-e_3(v)\). The last entry is
 symmetric cube minus the hook plus the exterior cube, giving
 \(155+65+23=243\).
 
-In rank four, \(G(E)=B/P\) and \(G(E^*)=A^*/P\).
+In rank four, \(H_0(E)=B/P\) and \(H_0(E^*)=A^*/P\).
 Since \((\wedgep3 E)^*=E(d)\) and
 \((\wedgep4 E)^*=\OO(d)\), we obtain the exact formulas
 \[
@@ -1588,7 +3277,7 @@ now without projectors, gives
 \begin{equation}\label{eq:twobundles}
 \begin{aligned}
  H^3_*(E_M\otimes E_T)&\simeq\Tor_1^S(M,T),\\
- s(E_M\otimes E_T)(1)&=\ell(M\otimes T)+\ell(M'\otimes T')
+ \coh(E_M\otimes E_T)(1)&=\ell(M\otimes T)+\ell(M'\otimes T')
                                     -\rho L-rl .
 \end{aligned}
 \end{equation}
@@ -1599,15 +3288,15 @@ Tensoring \eqref{eq:ke} with \(E\) and using \eqref{eq:profile} gives
  0\to M\otimes H^0_*E\to H^2_*(E\otimes E)
         \to\ker(F_2\otimes M\to F_1\otimes M)\to0 .
 \]
-Indeed the first term is \(H^1_*(K\otimes E)\) and
-\(H^2_*(K\otimes E)\) embeds in \(F_1\otimes M\).
+Indeed the first term is \(H^1_*(\GB\otimes E)\) and
+\(H^2_*(\GB\otimes E)\) embeds in \(F_1\otimes M\).
 For \(M=k\) the two end terms each have dimension ten, whereas
 \(\dim_k T_2=10\).
 
 If two is invertible, subtract \eqref{eq:length} from
 \eqref{eq:twobundles} for \(T=M\) to get
 \[
- s(\Sym^2E)(1)=\ell \mathsf S_2(M)+\ell \mathsf S_2(M')-(16+r)L .
+ \coh(\Sym^2E)(1)=\ell \mathsf S_2(M)+\ell \mathsf S_2(M')-(16+r)L .
 \]
 In characteristic two use
 \(0\to\Fr^*E\to\Sym^2 E\to N\to0\). The pulled-back resolution
@@ -1617,7 +3306,7 @@ by a monomial basis together with a basis of \(k\) over \(k^2\), and
 each residue-field factor pulls back to \(S/(x_1^2,\ldots,x_5^2)\).
 Thus
 \[
- s(\Sym^2 E)(1)=s(N)(1)-32L-
+ \coh(\Sym^2 E)(1)=\coh(N)(1)-32L-
              \ell\im\big(H^3_*N\longrightarrow H^4_*\Fr^*E\big).
 \]
 The last image has finite length. The two symmetric-square formulas
@@ -1627,7 +3316,7 @@ come from different exact sequences.
 \subsection{Trace in rank four}
 Taking \(T=M'\) in \eqref{eq:twobundles} yields
 \[
-                 s(\End E)(1)=2\ell(M\otimes M')-2rL .
+                 \coh(\End E)(1)=2\ell(M\otimes M')-2rL .
 \]
 The trace pairing makes \(\End E\) self-dual. Its degree \(a\)
 cohomology is \(\Ext^i_X(E,E(a))\) in cohomological degree \(i\).
@@ -1635,20 +3324,20 @@ Only \(a=0\) gives untwisted Ext.
 
 Assume \(r=4\) and put
 \[
- B_0=\ker(\tr:\End E\to\OO),\qquad
+ \mathcal B=\ker(\tr:\End E\to\OO),\qquad
  \tau=\ell\coker(H^0_*\End E\longrightarrow H^0_*\OO),\qquad
- D=\wedgep2 N\otimes(\det E)^{-1}.
+ \mathcal D=\wedgep2 N\otimes(\det E)^{-1}.
 \]
 The trace is surjective on fibers, so the cokernel on sections embeds
-in \(H^1_* B_0\) and \(s(B_0)(1)=s(\End E)(1)+\tau\).
-In every characteristic \(B_0^*=\End E/\OO\).
+in \(H^1_* \mathcal B\) and \(\coh(\mathcal B)(1)=\coh(\End E)(1)+\tau\).
+In every characteristic \(\mathcal B^*=\End E/\OO\).
 
 \begin{proposition}
-If \(2\in k^\times\), then \(D\simeq B_0\) and \(\tau=0\).
+If \(2\in k^\times\), then \(\mathcal D\simeq \mathcal B\) and \(\tau=0\).
 In characteristic two,
 \[
-          D\simeq(B_0/\OO)\oplus\OO,\qquad
-          s(D)(1)=s(\End E)(1)+2\tau .
+          \mathcal D\simeq(\mathcal B/\OO)\oplus\OO,\qquad
+          \coh(\mathcal D)(1)=\coh(\End E)(1)+2\tau .
 \]
 \end{proposition}
 \begin{proof}
@@ -1659,7 +3348,7 @@ It is skew since the action on the determinant is zero. Its diagonal
 vanishes on each basis bivector, since each summand of its image
 shares a factor with it. Polarization gives alternation also in
 characteristic two. The wedge pairing identifies the space of such
-forms with \(D\). In a frame the twelve off-diagonal matrix units
+forms with \(\mathcal D\). In a frame the twelve off-diagonal matrix units
 have independent actions, each replacing its own ordered pair of
 indices. A diagonal of trace zero acts with entries \(b_i+b_j\).
 The kernel is therefore zero if two is invertible and the scalar
@@ -1667,36 +3356,37 @@ line otherwise. In the first case the ranks agree and the identity
 divided by four splits trace.
 
 In characteristic two the wedge pairing on \(N\) is alternating
-and perfect. Contraction \(D\to\OO\) vanishes on the image of
-\(B_0\). Off-diagonal entries give zero, and for diagonal entries the
+and perfect. Contraction \(\mathcal D\to\OO\) vanishes on the image of
+\(\mathcal B\). Off-diagonal entries give zero, and for diagonal entries the
 sum over the three complementary pairs is
 \((b_1+b_2)+(b_1+b_3)+(b_1+b_4)=0\).
 In a symplectic frame the sum of the three paired bivectors defines
-the canonical inverse form in \(D\), whose contraction is three,
+the canonical inverse form in \(\mathcal D\), whose contraction is three,
 a unit. This splits contraction and the rank-fourteen image is its
 kernel.
 
-Finally in \(0\to\OO\to B_0\to B_0/\OO\to0\) the extra third
+Finally in \(0\to\OO\to \mathcal B\to \mathcal B/\OO\to0\) the extra third
 cohomology is the kernel on fourth cohomology of the first map.
 By duality its length is the section cokernel length of
-\(B_0^*\to\OO\) induced by trace. This is \(\tau\), since
-\(H^1_*\OO=0\) makes \(H^0_*\End E\to H^0_*B_0^*\) onto.
+\(\mathcal B^*\to\OO\) induced by trace. This is \(\tau\), since
+\(H^1_*\OO=0\) makes \(H^0_*\End E\to H^0_*\mathcal B^*\) onto.
 This accounts for the second occurrence of \(\tau\).
 \end{proof}
 
 \subsection{The bundle of rank five}
-There is a further equality on the presentation side which uses only
-\(r_2=5\).
+We give a bundle proof of the first equality in
+\eqref{eq:complength}. It identifies the intermediate groups
+responsible for the cancellation.
 \begin{proposition}\label{prop:sym}
-If \(\rank K=5\), then \(\ell\Sym^2_S M=\ell\Sym^3_S M\).
+If \(\rank \GB=5\), then \(\ell\Sym^2_S M=\ell\Sym^3_S M\).
 \end{proposition}
 \begin{proof}
-Set \(C=f_1-f_0\), \(d_K=C'(1)\). The complex starting at
-\(\wedgep j K\) with subsequent terms
+Set \(C=f_1-f_0\), \(d_{\GB}=C'(1)\). The complex starting at
+\(\wedgep j \GB\) with subsequent terms
 \(\wedgep{j-i}\FF_1\otimes\Sym^i\FF_0\), \(0\le i\le j\), is
 exact by the positive Koszul strands after local splitting. The
 last cokernel on sections is \(\mathsf S_j(M)\). For \(j=2,3\) this is
-\(H^j_*(\wedgep j K)\), and \(H^3_*(\wedgep2 K)=0\).
+\(H^j_*(\wedgep j \GB)\), and \(H^3_*(\wedgep2 \GB)=0\).
 Pairing complementary powers and using \eqref{eq:profile} gives
 the triples of intermediate lengths, for \(j=2,3,4\), respectively,
 \[
@@ -1704,20 +3394,20 @@ the triples of intermediate lengths, for \(j=2,3,4\), respectively,
  (0,\ell \mathsf S_2(M),\ell \mathsf S_3(M)),\qquad (0,0,L).
 \]
 For \(j=2,3\) the section complex has length at most three, so
-\(G(\wedgep j K)-e_j(C)/P=s(\wedgep j K)\). Apply
+\(H_0(\wedgep j \GB)-e_j(C)/P=\coh(\wedgep j \GB)\). Apply
 \eqref{eq:sectiondual} at \(j=2\) and pair with \(j=3\). This gives
 \[
-           s(\wedgep3 K)=\frac{z^{d_K}e_2(C)^*-e_3(C)}P .
+           \coh(\wedgep3 \GB)=\frac{z^{d_{\GB}}e_2(C)^*-e_3(C)}P .
 \]
-The numerator vanishes to order at least six at one. Indeed put
-\(z=\exp(t)\) and choose five complex numbers with the same first
+The numerator vanishes to order at least six at one, as in
+Proposition~\ref{prop:complement}. Indeed put \(z=\exp(t)\) and choose five complex numbers with the same first
 five power sums as the signed shifts of \(C\). Newton's identities
 give the monic quintic having these roots. The constant sums agree
 by rank, so substituting this list preserves the Taylor expansions
 of \(C(\exp(st))\) through order five for every integer \(s\).
 It therefore preserves those of the exterior characters to that
 order. For five numbers the complementary characters agree identically
-after reflection in their sum \(d_K\). Division by \(P\) and evaluation
+after reflection in their sum \(d_{\GB}\). Division by \(P\) and evaluation
 at one now give zero, proving the length equality. These formal series
 are used only to evaluate integral character expressions.
 \end{proof}
@@ -1754,7 +3444,9 @@ this diagram. The agreement of the formal Chern classes from the
 two ends alone is automatic from \(P\mid A-B\).
 
 \subsection{Three mixed diagrams}
-The following tables all have the latter totals and ranks. Columns
+The following tables all have the latter totals and ranks, so
+Theorem~\ref{th:ends} excludes them simultaneously. We compare
+what the degree tests detect. Columns
 are displayed vertically. Each is symmetric under simultaneous
 reversal of homological degree and reflection of the shifts.
 {\small\setlength{\arraycolsep}{4pt}
@@ -1928,16 +3620,22 @@ right side is exactly \(\Delta\), by the character calculation in \eqref{eq:sign
 replaces \(\Delta\) by
 \((1+z+\cdots+z^{n-1})^5\Delta(z^n)\), directly by factoring
 \(1-z^{2n}\). Even these dilates retain the doubling inequality.
-These data show that the listed tests do not suffice for dispersed
-shifts. They give neither a resolution nor a counterexample.
+Theorem~\ref{th:ends}\textup{(i)} nevertheless excludes this table
+and every positive integral dilate over every field since their first
+three totals are \(2,7,9\). Indeed a realization would force
+\eqref{eq:obstruction}, whereas \(s\le L\) by either
+\eqref{eq:cubic} or \eqref{eq:defect}. Thus even joint positivity
+of the pure decomposition, doubling and reflection leaves out a
+constraint on the multiplication maps.
 
 
 \section{Examples over finite fields and the rationals}\label{sec:experiments}
 
-The numerical obstruction of length 368 raises a realization problem.
-We give exact computations on presentations and on the cohomology of
-some small-rank bundles. The counts refer to inputs, with no
-identification up to isomorphism.
+The table of length \(368\) illustrates the information lost on
+passing to a Hilbert function. We now compute with actual
+presentations, including multiplication on the covers, and with
+some small-rank bundles. All counts refer to inputs. Coincidences
+after reduction and isomorphic modules are not identified.
 
 \subsection{Computing from a presentation}
 In each degree take all monomial multiples of the columns in the
@@ -1980,15 +3678,20 @@ The diagonal Koszul resolution on the variable differences over
 \(S\otimes_k S\) computes \(T_i\) using
 \(X_j\otimes1-1\otimes X_j\) on \(M\otimes_k M\). Indeed the
 differences form a regular sequence by a change of variables, and
-tensoring two free resolutions over \(k\) before restriction to the
-diagonal gives the same homology. The flip in degree \(i\) includes
-\((-1)^i\) since each difference changes sign.
+the augmented diagonal complex is split exact over either copy
+by freeness of the quotient and successive kernels. Tensor it with
+free resolutions of \(M\) on the two copies. Augmenting these
+resolutions yields the difference complex on \(M\otimes_k M\),
+while augmenting the diagonal gives the tensor of the resolutions
+over \(S\). Both augmentations respect signed interchange. The flip
+in Koszul degree \(i\) includes \((-1)^i\) since each difference
+changes sign.
 
 Independently, project the syzygies of the presentation tensored with
 the generators into \(F_1\otimes M\) to compute \(D_2\). Project
 also the kernel of \(F_1\otimes F_0\to\Sym^2 F_0\) and take its image
 modulo \(D_2\) to compute \(I\), as in Proposition~\ref{prop:norm}.
-The table gives lengths, with \(s_2=\ell \mathsf S_2(M)\). The last column
+The table gives lengths, with \(s=\ell \mathsf S_2(M)\). The last column
 is obtained from \eqref{eq:norm} and checked against signed diagonal
 homology when two is invertible. The linear rows use the dense
 family with \(b=6\), seed 41 except for the binary three-row example
@@ -1997,7 +3700,7 @@ zero generator degrees and seed 19.
 \[
 \begin{array}{cccrrrrrrr}
 \toprule
- k&(p,b)&\text{Hilbert function}& T_0&T_1&s_2&D_2&I&\ker\nu&h_3(N)\\
+ k&(p,b)&\text{Hilbert function}& T_0&T_1&s&D_2&I&\ker\nu&h_3(N)\\
 \midrule
  \mathbb F_5&(2,6)&(2,3)&5&26&4&4&0&0&26\\
              &(3,6)&(3,7,5)&15&80&12&10&2&0&78\\
@@ -2116,6 +3819,212 @@ The two nonfinite inputs are binary. The \(4\)-by-\(9\) matrix
 of seed 127 has rank three at \(00110\), and the \(5\)-by-\(10\)
 matrix of seed 17 has rank four at \(01011\).
 
+
+\subsection{Two- and three-row presentations}\label{sec:exp2}
+Over each of \(\mathbb F_2,\mathbb F_3,\mathbb F_5,\mathbb Q\)
+start with the sparse staircase above, of width four, and append
+one column. The following nine inputs per field give the detailed
+computations. Strings list consecutive shifts, and \(e_i\) denotes
+the generator with zero-based index \(i\).
+\[
+\begin{array}{ccl@{\qquad}ccl}
+\toprule
+ g&a&v&g&a&v\\
+\midrule
+ 00&111111&y_1e_0&01&122222&y_2y_3y_4e_0\\
+ 00&111111&y_2e_0&01&122233&y_3y_4e_0\\
+ 000&1111111&y_1e_0&00&112222&y_2y_3e_0\\
+ 00&111122&y_3y_4e_0&001&1122222&y_2y_3e_0\\
+ 01&122222&y_2y_3e_0&&&\\
+\bottomrule
+\end{array}
+\]
+A further seven choices of \((g,a,v)\) per field are
+\[
+\begin{array}{ll}
+ (01,123344,y_1y_2e_0),&(01,123344,y_1y_2e_1),\\
+ (01,122335,y_3y_4e_1),&(000,2222222,y_2y_3e_0),\\
+ (001,1122233,y_3y_4e_0),&(000,1112222,y_3y_4e_2),\\
+ (00,122223,y_2y_3e_0).&
+\end{array}
+\]
+On \((00,112222)\) append \(y_b y_c e_j\pm y_1 y_b e_{1-j}\)
+for both rows, both signs and \(2\le b<c\le4\).
+On \((000,1112222)\) append \(y_i^2e_j+y_2y_4e_{j+1}\) for all
+three rows modulo three and \(2\le i\le4\). This gives \(148\)
+inputs including both signs in characteristic two. Their aggregate
+counts are
+\[
+\begin{array}{crrrrrr}
+\toprule
+ p&\text{Inputs}&s=L&\max t&\mu(I_1)>5&
+                   \ell T_{\rm ent}\ge20&\min\beta_2\\
+\midrule
+ 2&92&20&8&72&8&15\\
+ 3&56&12&16&12&4&26\\
+\bottomrule
+\end{array}
+\]
+Here \(I_1=I_1(d_1)\). The first of the seven additional choices
+has \(L=192\), entry colength \(27\), six minimal entry generators
+and totals \((2,7,24,38,25,6)\).
+
+For the \(36\) detailed inputs the largest ratio \(\ell W/L\)
+is \(2/7\), attained by \((01,122222,y_2y_3e_0)\) with
+\((\ell W,L)=(6,21)\). Thus even a bound of \(L/4\) on this kernel
+would fail. The least \(q'-q\) is one in characteristic two and
+two in the other fields in this sample. The linear two-row example
+with \(v=y_1e_0\) has \(\ell I=1\). With \(v=y_2e_0\) one finds
+\[
+ L=5,\quad s_2(z)=3+z,\quad s_3(z)=4,\quad
+ \ell\Pow4M=5,\quad\ell\Pow5M=6,\quad\ell D_2=4 .
+\]
+The equality of symmetric lengths does not identify the series.
+Here the tensor length is five. In characteristic two the norm
+kernel has length three, giving \(h_3(N)=29\) instead of \(26\)
+over the other three fields.
+
+The first four inputs in the left half of the table over each field
+give \(16\) diagonal Tor and opposite-presentation computations.
+All \(12\) linear inputs also give checks on the front strands and
+row maps. In these cases the row ideals are the variable ideal.
+Indeed, for a nonzero row functional the first nonzero coefficient
+gives a triangular set of five linear forms on the staircase.
+Eliminating five variables locally and reducing cycles modulo them
+identifies the homology bundles with the exterior powers of the
+kernel of \(n\OO(-1)\to5\OO\). At three rows this kernel has rank
+three, illustrating why a restricted line does not give the
+self-paired rank of the two-row pencil.
+
+\subsection{Multiplication on finite covers}\label{sec:exp3}
+Keep the same four fields. The following table describes the
+\(15\) covers per field. Start with a linear staircase, modifying
+only the indicated shifts and entries. The integer \(d_0\) counts
+additional columns in the indexed family below.
+\[
+\begin{array}{cclc}
+\toprule
+ c&p&\text{Change to the staircase}&d_0\\
+\midrule
+ 0&3,4,5,6&\text{None}&12\\
+ 1&3,4,5&\text{Last column degree }3&5\\
+ 1&6&\text{Last column degree }2&0\\
+ 2&3,4&\text{Last row degree }1,\ \text{last five columns degree }2&8\\
+ 3&4&\text{Last two columns degree }2,\ \text{three additions}&0\\
+ 4&3&\text{All columns degree }2&4\\
+ 5&3&\text{Last column degree }5&6\\
+ 6&4,5&\text{Two additions}&6\\
+\bottomrule
+\end{array}
+\]
+For \(c=3\) add \(y_3,-y_4,y_0y_2\) at \((p-1,0),(0,1),(0,p+3)\),
+respectively. For \(c=6\) add \(y_3,y_1\) at \((p-1,0),(0,p+3)\).
+A terminal zero layer certifies finiteness.
+
+Every cover uses \(v=y_1e_0\). When \(d_0>0\) also use \(y_2e_1\)
+(replaced by \(y_2y_3e_1\) if \(c=4\)),
+\(y_1e_0-y_3e_1+y_0e_{p-1}\), and
+\(y_1y_2e_0-y_2y_3e_1\). For \(c=2\) also take
+\(y_0e_{p-1}+y_1y_2e_0\). Finally for \(0\le j<d_0\) take
+\(i=j\bmod p\), \(w=(3j+c+1)\bmod5\), and
+\[
+ v=y_we_i+(-1)^j y_{j+1}y_{j+2}e_{i+1}
+                    +y_jy_wy_{w+3}e_{i+2}
+\]
+with row and variable indices read modulo \(p\) and five respectively.
+Each \(v\) is tested separately and is nonzero in its cover.
+
+{\small\setlength{\arraycolsep}{5pt}
+\[
+\begin{array}{crrrrrrr}
+\toprule
+ p&\text{Covers}&\text{Columns}&\text{Graded}&\text{Inhomogeneous}
+           &s=L&\max(a/L)&\min\beta_2\\
+\midrule
+ 3&20&224&80&144&68&1/3&16\\
+ 4&20&196&68&128&32&15/37&27\\
+ 5&12&140&48&92&32&20/43&36\\
+ 6&8&68&20&48&8&43/83&60\\
+\midrule
+ \text{All}&60&628&216&412&140&43/83&16\\
+\bottomrule
+\end{array}
+\]
+}
+The last column concerns only the graded inputs, for which the full
+Betti tables confirm minimality. For inhomogeneous columns we record
+the lengths of the quotients, without assuming that every resulting
+relation list is minimal. None of the \(628\) omitted-column inputs
+gave \(s>L\), \(a\ge L\) or \(s+a\ge2L\). In particular the linear
+three-row staircase with \(v=y_1e_0\) changes \((L,s,a)\) from
+\((21,21,6)\) to \((16,16,5)\), so a universal strict inequality
+\(s<L\) fails.
+
+For three rows the calculations compare all four multiplication
+ranks and the two bounds for \(\ell C_e\) at \(e=e_0\), using the
+first two displayed basis vectors for the flag estimate. They also
+check the three strict or weak inequalities of Theorem~\ref{th:local}.
+For the quartic evaluations, the points \((1,u)\) with nonnegative
+integer coordinates in \(u\) summing to at most four give ranks
+\(5,15,35,70,126\) for two through six rows over \(\mathbb F_5\)
+and \(\mathbb Q\). The binary three-row evaluation on all tuples
+has rank seven. This illustrates the need to allow field extension
+in Lemma~\ref{lem:eval}.
+
+The five examples in the left half of the preceding detailed table
+in Section~\ref{sec:exp2} are also computed separately for each
+field, giving \(20\) detailed examples and \(16\) cohomological
+reconstructions in this calculation. These counts overlap the earlier
+sample. A separate exploratory comparison of multiplication ranks
+on \(88\) covers gave \(5{,}748\) nonzero columns, with \(323\)
+equalities \(s=L\) and \(5{,}425\) strict inequalities \(s<L\).
+This last comparison is outside the reproducible grid and concerned
+only the symmetric length.
+
+\subsection{The exterior square of a linear three-row cover}
+The ordinary linear staircase in the preceding grid has exterior
+length \(\binom{p+3}5\) in the tested cases. Already at \(p=3\)
+this value differs from the generic one. Over any field put
+\[
+ \Phi=\begin{pmatrix}
+ y_0&y_1&y_2+y_1&y_3&y_4+y_3&0&0\\
+ 0&y_0&y_1&y_2&y_3&y_4&0\\
+ 0&0&y_0&y_1&y_2&y_3&y_4
+ \end{pmatrix},\qquad D=\coker\Phi .
+\]
+For the first nonzero projective coordinate \(y_j\), columns
+\(j,j+1,j+2\) are triangular with that diagonal. The last row
+and then the first two columns give independence in degree one.
+By \eqref{eq:br} the Betti totals are \((3,7,35,63,42,10)\)
+and the Hilbert function is \((3,8,10)\).
+
+Write \(A'=e_0\wedge e_1,\ B'=e_0\wedge e_2,\ C'=e_1\wedge e_2\).
+A column \((a_0,b_0,c_0)^{\mathsf T}\) imposes
+\[
+ b_0 A'+c_0 B'=a_0 A'-c_0 C'=a_0 B'+b_0 C'=0.
+\]
+The first two and last two columns imply
+\[
+\begin{gathered}
+ y_0 A'=y_0 B'=y_1 A'=y_3 C'=y_4 C'=y_4 B'=0,\\
+ y_1 B'=-y_0 C',\qquad y_4 A'=-y_3 B'.
+\end{gathered}
+\]
+Column \(4\), counting from zero, gives \(y_3 B'=0\), hence
+\(y_4 A'=0\). Column \(3\) gives \(y_2 C'=0\), and column \(4\)
+then gives \(y_3 A'=y_2 B'=0\). Column \(3\) gives \(y_1 C'=0\),
+column \(2\) gives \(y_1 B'=0\), and then \(y_0 C'=y_2 A'=0\).
+Thus
+\[
+                       \ell\wedgep2D=3<6=\binom65 .
+\]
+This is minimal by reduction modulo \(\mm\). Vanishing in degree
+one of the exterior square is an open rank condition and implies
+vanishing in higher degrees. Vanishing of the cover in degree three
+is likewise open. Hence the generic length is three over an infinite
+field, and geometrically over any field. For one row the exterior
+square is zero and for two rows it is the entry quotient, necessarily
+\(k\) in the finite linear case.
 
 \subsection{Structured examples}
 Over each of \(\mathbb F_2,\mathbb F_3,\mathbb F_5,\mathbb Q\),
@@ -2419,71 +4328,123 @@ proves Lemma~\ref{lem:bs}.
 
 \section{Computational verification and reproducibility}\label{sec:verify}
 
-The two standalone programs use only the Python standard library.
-They share elementary linear algebra routines. The following division
-of the calculations specifies which parts can be reproduced by
-running them.
-\begin{itemize}[leftmargin=*,itemsep=3pt]
-\item \texttt{verify\_codim5\_core.py} evaluates the 118-leaf
-certificate, the convex-hull bounds and positive polynomial coefficients,
+Four standalone Python programs use exact arithmetic in the standard
+library. We describe the finite statements checked by each. The rank
+and cohomology arguments, multiplicative duality, generic choices,
+convexity, limiting arguments and positive decomposition theorem are
+proved in the text.
+\begin{enumerate}
+\item \texttt{verify\_codim5\_core.py} evaluates the \(118\)-leaf
+certificate, convex hulls and positive polynomial coefficients,
 the pure-cone examples and finite windows, and the length-\(7652\)
 diagram's decomposition, growth and Chern data. It computes Koszul
 tables, selected diagonal Tor groups, and the monomial, linear,
-Horrocks--Mumford, Tango and null-correlation examples. The scalar
-tests on the exterior square use the length identity as an input.
+Horrocks--Mumford, Tango and null-correlation examples. Scalar tests
+on the exterior square use the length identity as an input.
 \item \texttt{verify\_common\_degree\_ext.py} checks the mixed covers,
-moment comparisons, polynomial signs and the 37-leaf certificate.
-It evaluates the graded obstructions, character differences and
-selected corrections, the presentation and diagonal Tor calculations,
-the 194 inputs, the binary slices and the structured examples,
-including the two matrix defects in degrees zero through four.
-The two programs include different Pfaffian samples. The shared examples
-serve as cross-checks and are counted separately from the 194 inputs.
-\end{itemize}
+moment comparisons, polynomial signs and the \(37\)-leaf certificate
+of Section~\ref{sec:two}. It evaluates the graded obstructions,
+character differences and selected corrections, the presentation
+and diagonal Tor calculations, the \(194\) inputs, the binary slices
+and the structured examples, including the two matrix defects in
+degrees zero through four. The first two programs include different
+Pfaffian samples.
+\item \texttt{verify\_p2\_asymmetric.py} computes the \(148\)
+presentations in Section~\ref{sec:exp2}, including their Koszul
+tables, entry ideals and symmetric lengths. For \(36\) it computes
+the complementary powers through five, projection ranks and symmetric
+kernels. For \(16\) it also computes diagonal Tor and reconstructs
+the opposite presentation. The \(12\) linear inputs include section
+maps through twist eight and row tests at nonzero binary tuples.
+Further checks concern paired section spaces with \(1\le\delta\le6\)
+and the weights of Lemma~\ref{lem:weights} through exponent eight.
+The paired spaces are abstract models.
+\item \texttt{verify\_p3\_cubic\_duality.py} computes the \(60\)
+covers and \(628\) omitted-column quotients of Section~\ref{sec:exp3},
+including \(216\) graded and \(412\) inhomogeneous inputs, the
+three-row multiplication and cubic inequalities, the quartic
+evaluation ranks and the separate linear \(3\)-by-\(7\) example.
+It includes \(20\) detailed calculations with \(16\) reconstructions
+of middle cohomology.
+\end{enumerate}
 
-The subdivision calculations use integers and rational numbers
-throughout. Interpolation recovers the polynomials exactly, and
-Bernstein positivity certifies their signs on entire rectangles. The 37-leaf
-calculation enters the general proof for two generators. The
-118-leaf calculation gives a separate proof in a special case.
-The homological identifications, the passage to continuous layers,
-convexity, compactness and the decomposition argument are proved
-above. The section computations for particular bundles use the
-displayed presentations. In particular the last Tor column is
-deduced from \eqref{eq:norm}. The programs do not compute arbitrary
-sheaf cohomology or decide realization of a formal table.
+The two subdivision calculations use rational interpolation or
+an exact change of basis and Bernstein bounds on closed rectangles.
+The \(37\)-leaf calculation belongs to the independent proof near
+common degrees for two generators. The \(118\)-leaf calculation
+concerns three single shifts. Neither calculation is needed for
+Theorem~\ref{th:ends}.
 
-For each file a syntax-tree inspection gives \(0/0/0/0\) for
+The last two programs each use two computational paths sharing
+elementary arithmetic. One builds homogeneous layers from all
+monomial multiples, the other from five labelled copies of the
+preceding quotient, new generators and relations, and commuting
+squares on the layer two steps earlier. Indeed, in a word in the
+variables the shorter quotient has imposed all adjacent swaps except
+across the last letter, as well as all multiples of earlier equations.
+The new squares impose exactly the missing swaps. Both paths check
+the actions and terminal vanishing. Complementary exterior bases
+turn Koszul contraction into exterior multiplication up to signs.
+Invariant spans for the omitted columns can be computed by monomial
+multiples or by closing a basis under the variable actions.
+
+For the projections in Lemma~\ref{lem:projection}, replacing the
+symmetric target by \(F_0\otimes F_0\) gives precisely \(D_2\)
+after projection, since that kernel is \((\ker d_1)\otimes F_0\).
+With symmetric target the projected dimension increases by \(\dim I\)
+in the degree in question. Restriction to null vectors and subtraction
+of the first rank from the stacked rank give two calculations.
+The direct calculation of \(W\) imposes products of the syzygies
+with the generators in \(\Sym^2 F_1\) and takes the kernel of the
+product map. In the diagonal tests with two invertible the negative
+eigenspaces in positions zero through two are compared with
+\(\Qop(M),H^3_*N,W\), respectively. The characteristic-two tests
+use the norm kernel. The reconstruction uses \eqref{eq:upper} at
+both ends, duality and \eqref{eq:signed} to obtain \(H_2(N)\).
+Subtracting the second Tor and second boundary dimensions from the
+second chain dimensions gives \([D_3]\). The resulting comparison
+with \([W]+[D_3]\) tests consistency with \eqref{eq:recovery}.
+It uses the cohomology identities as inputs. No example realizes
+the hypothetical exceptional ranks.
+
+For each program a syntax-tree inspection gives \(0/0/0/0\) for
 assert statements, floating-point or complex literals, true-division
-operators, and disallowed imports or calls, respectively. The allowed
-imports are deterministic utilities from \texttt{collections},
-\texttt{fractions}, \texttt{functools}, \texttt{itertools} and
-\texttt{math}. The checks use explicit exceptions. The \(51+61=112\)
-named negative controls require rejection for the specified reason,
-including failures of exactness, sign errors and invalid
-characteristic-two splittings.
+operators, and disallowed imports or calls, in that order. The
+allowed utilities are from \texttt{collections}, \texttt{fractions},
+\texttt{functools}, \texttt{itertools} and \texttt{math}, with
+\texttt{json}, \texttt{hashlib} and \texttt{sys} also allowed in the
+last two programs for serialization, hashing and argument parsing.
+Explicit exceptions keep checks active under optimization. The
+\(51+61+74+91=277\) named negative controls require rejection for
+the specified reason.
 
-Run from the directory containing the two files, with Python 3.8 or
-later. Each pair gives byte-identical output ending in
-\texttt{PASS}, with optimization leaving the checks active.
-\begin{small}
-\begin{verbatim}
-OMP_NUM_THREADS=1 python3 -W error -I -B verify_codim5_core.py
-OMP_NUM_THREADS=1 python3 -O -W error -I -B verify_codim5_core.py
-OMP_NUM_THREADS=1 python3 -W error -I -B verify_common_degree_ext.py
-OMP_NUM_THREADS=1 python3 -O -W error -I -B verify_common_degree_ext.py
-\end{verbatim}
-\end{small}
-The table gives byte counts and SHA-256 digests for output with LF line endings, in file order.
+With Python 3.8 or later the default and optimized (\texttt{-O})
+runs give identical output for each file. The last two also support
+\texttt{--mode primary} and \texttt{--mode independent}. By default
+these programs compare the two serialized results byte for byte.
+All four invocations of each give identical output ending in
+\texttt{PASS}. The table lists byte counts and SHA-256 digests
+for standard output with LF endings, in the order above.
 \begin{center}
-\small
-\begin{tabular}{rl}
+\footnotesize
+\begin{tabular}{@{}rrl@{}}
 \toprule
-Bytes & SHA-256 of standard output\\
+Controls & Bytes & SHA-256 of standard output\\
 \midrule
-6044 &\texttt{d0052dc06f3fc95263c9d287055bac58169b46184528fc3bb47c3c00221e5cbf}\\
-7647 &\texttt{1465634812e390244e3fd862dba8ba11f62c36529de162f1236dc27f5cc34104}\\
+51 &6044 &\texttt{d0052dc06f3fc95263c9d287055bac58169b46184528fc3bb47c3c00221e5cbf}\\
+61 &7647 &\texttt{1465634812e390244e3fd862dba8ba11f62c36529de162f1236dc27f5cc34104}\\
+74 &2432 &\texttt{8de860cb8e4afa12992513b0bfbae17d1207388c1913ec3c20339967efde5a59}\\
+91 &1039 &\texttt{f2066e7f4f1ce433947a6ccd4fbfd5a3e5d23f647887da77745d5bbac7c30ae3}\\
 \bottomrule
+\end{tabular}
+\end{center}
+The corresponding SHA-256 digests of the canonical ASCII JSON
+payloads with sorted keys for programs (iii) and (iv) are
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}rl@{}}
+(iii)&\texttt{d896cc63f7432fdf58cfc1727eb2c5032b5fa859a4fee5e1ee6fd389a0752784}\\
+(iv)&\texttt{38ea79d8aeeed85115b85aef4c70a65ab9a7116186a1dca16b2ca232d8cfaa1b}
 \end{tabular}
 \end{center}
 
@@ -2592,6 +4553,11 @@ E.~G. Evans and P. Griffith,
 London Mathematical Society Lecture Note Series \textbf{106},
 Cambridge UP, Cambridge, 1985.
 
+\bibitem{HH}
+F. Hayasaka and E. Hyry,
+\doi{10.1090/S0002-9939-09-10119-3}{A note on the Buchsbaum--Rim multiplicity of a parameter module},
+\emph{Proc. Amer. Math. Soc.} \textbf{138} (2010), no.~2, 545--551.
+
 \bibitem{Hartshorne}
 R. Hartshorne,
 \doi{10.1016/0040-9383(79)90030-2}{Algebraic vector bundles on projective spaces: a problem list},
@@ -2617,6 +4583,16 @@ N. Mohan Kumar, C. Peterson and A. Prabhakar Rao,
 \doi{10.1007/s00229-003-0389-x}{Monads on projective spaces},
 \emph{Manuscripta Math.} \textbf{112} (2003), no.~2, 183--189.
 
+\bibitem{Kirby}
+D. Kirby,
+\doi{10.1112/jlms/s2-7.3.523}{A sequence of complexes associated with a matrix},
+\emph{J. Lond. Math. Soc.} (2) \textbf{7} (1974), no.~3, 523--530.
+
+\bibitem{Kirby85}
+D. Kirby,
+\doi{10.1112/jlms/s2-32.1.57}{On the Buchsbaum--Rim multiplicity associated with a matrix},
+\emph{J. Lond. Math. Soc.} (2) \textbf{32} (1985), no.~1, 57--61.
+
 \bibitem{Kunz}
 E. Kunz,
 \doi{10.1016/0021-8693(74)90025-8}{Almost complete intersections are not Gorenstein rings},
@@ -2635,7 +4611,7 @@ H. Tango,
 \bibitem{V}
 K. VandeBogert,
 Carlsson's conjecture and the generalized total rank conjecture in
-characteristic two, 2026, \preprint{2607.22844v3}.
+characteristic two, 2026, \preprint{2607.22844}.
 
 \bibitem{VW}
 K. VandeBogert and M.~E. Walker,
