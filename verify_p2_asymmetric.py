@@ -1044,7 +1044,7 @@ def run(flip):
         counts=[]
         for r in (2,3):
             rows=[v for v in tabs if v[1][0]==r]
-            counts.append(dict(rows=len(rows), width=r, beta2=sorted(Counter(x[1][2] for x in rows).items()),
+            counts.append(dict(inputs=len(rows), generators=r, beta2=sorted(Counter(x[1][2] for x in rows).items()),
                                defect_zero=sum(a==b for _,_,a,b,*rest in rows),
                                tmax=max(x[1][5] for x in rows),
                                entry_gt5=sum(x[5]>5 for x in rows), colength20=sum(x[4]>=20 for x in rows)))

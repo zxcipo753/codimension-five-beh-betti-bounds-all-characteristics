@@ -1039,7 +1039,7 @@ def mixed_ray():
     # Conormal length need not be six times quotient length.
     A = mon_ideal(5, 101, [(0, 0), (1, 1), (0, 1), (2,), (3,), (4,)])
     need(diag(A) == (3, 16, 34, 36, 19, 4), 'conormal example')
-    # W can exceed six times the length for a direct sum.
+    # The length of T_1^- can exceed six times the module length for a direct sum.
     k = mon_ideal(5, 101, [(i,) for i in range(5)])
     N = direct_sum(k, k)
     need(diag(N, -1)[1] == 15 and total(table(N)) == (2, 10, 20, 20, 10, 2),

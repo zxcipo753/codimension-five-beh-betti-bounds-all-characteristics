@@ -28,7 +28,7 @@ All six Buchsbaum-Eisenbud-Horrocks bounds follow if both ends are at most three
 
 - **Theorems 1.3 and 1.4** give $\beta_2\ge\binom c2$ for Artinian almost complete intersections in regular local rings of dimension $c\ge 2$, including mixed characteristic, and $\beta_2\ge 10$ in five variables for every homogeneous Artinian cyclic quotient. One common generator degree and one common first-relation degree suffice at any generator count. This persists under small relative perturbations at fixed $p$. Duality yields the opposite bound, and pure resolutions satisfy all six bounds.
 - **Theorem 1.5 and Corollary 1.6** give graded doubling, determinant reflection in rank four, and a lower bound of four on the rank of a bundle on projective four-space with isolated nonzero second intermediate cohomology. The formal table of length 7,652 fails doubling. The table of length 368 passes both graded tests. The two-generator theorem excludes it and every vector beginning $(2,7,9)$.
-- **Theorem 1.7** gives the coefficientwise lower bound $[H^2_*(\bigwedge^2 E)]\succeq [W]+[D_3]$ at every width and in every characteristic. Here $E=\ker\widetilde d_2$, $K=\operatorname{im}d_1$, $W=\ker(\operatorname{Sym}^2K\to\operatorname{Sym}^2 F_0)$ and $D_i=\operatorname{im}(d_i\otimes M)$. At width five and middle rank four the exact length identity retains five nonnegative terms.
+- **Theorem 1.7** gives the coefficientwise lower bound $[H^2_*(\bigwedge^2 E)]\succeq [W]+[D_3]$ at every width and in every characteristic. Here $E=\ker\widetilde d_2$, $K=\operatorname{im}d_1$, $W=\ker(\operatorname{Sym}^2K\to\operatorname{Sym}^2 F_0)$ and $D_i=\operatorname{im}(d_i\otimes M)$. At width five and middle rank four the exact length identity has four nonnegative terms in $P_0=\ell D_2+\ell I+\ell D_3+\ell\ker(C_0\to B_0)$, since $\ker\gamma=D_3$ after interchanging factors.
 - **Theorem 1.8** concerns ungraded finite-length modules over $S_{\mathfrak m}$ with $p+5$ minimal relations. Put $L=\ell M$, $s=\ell\operatorname{Sym}^2 M$ and $a=\ell\bigwedge^2 M$. Multiplicative duality on a width-four cover $M=D/Rv$ gives a surjection $\operatorname{Sym}^3 V_e\twoheadrightarrow C_e^\vee$ for $V_e=vD/Rve$ and $C_e=\ker(e:Rv\to\operatorname{Sym}^2D)$. In every characteristic $s\le L$ at two rows, $s<7L/5$ and $a\le 3L/5$ at three rows, and $s<11L/6$ at four rows.
 - The pencil of two rows computes $L-s$ as a splitting multiplicity. Further tests use cyclic quotients, overlapping column sets and nilpotence of the kernel of a cover. Appendix A proves the finite-length case of positive Boij-Soderberg decomposition.
 
@@ -44,8 +44,19 @@ Appendix B specifies the scope of each computation. The four programs require Py
 | --- | --- | ---: | ---: |
 | [verify_codim5_core.py](verify_codim5_core.py) | 118-leaf certificate, convex hulls, pure diagrams, Koszul tables and bundle examples | 51 | 6,044 |
 | [verify_common_degree_ext.py](verify_common_degree_ext.py) | Graded tests, moments, independent 37-leaf common-degree argument, Tor and presentation searches | 61 | 7,647 |
-| [verify_p2_asymmetric.py](verify_p2_asymmetric.py) | 148 two- and three-row inputs, 36 detailed power and projection checks, 16 reconstructions, pencil and Koszul weight calculations | 74 | 2,432 |
-| [verify_p3_cubic_duality.py](verify_p3_cubic_duality.py) | 60 covers, 628 omitted-column inputs (216 graded and 412 inhomogeneous), 20 detailed cases with 16 reconstructions, quartic evaluations and the linear exterior-length example | 91 | 1,039 |
+| [verify_p2_asymmetric.py](verify_p2_asymmetric.py) | 148 two- and three-row inputs, 36 detailed power and projection checks, 16 reconstructions, pencil and Koszul weight calculations | 74 | 2,488 |
+| [verify_p3_cubic_duality.py](verify_p3_cubic_duality.py) | 60 covers, 628 omitted-column inputs (216 homogeneous inputs and 412 mixed-degree inputs), 20 detailed cases with 16 reconstructions, quartic evaluations and the linear exterior-length example | 91 | 1,039 |
+
+The fourth program classifies columns by their term degrees before reduction in $D$. A separate check in §16.5 compares $Rv$ with the span of the homogeneous components of $v$ over $R$. Of the 412 mixed-degree inputs, 336 give a non-graded cyclic kernel $Rv$ in the given cover and 76 give a graded $Rv$. Those 76 include 29 with homogeneous image in $D$.
+
+For three rows, write $\rho_j=\ell(v\mathsf S_{j-1}(D))$, $r=\ell(Rve_0)$ and $z=\ell(vD/(Rve_0+Rve_1))$, the final flag length. The fourth program checks $\rho_1=\rho_4$, $\rho_2=\rho_3$ and two numerical upper bounds on $\ell C_{e_0}$,
+
+$$
+\rho_1-r\le\ell\operatorname{Sym}^3(D/Re_0),\qquad
+\rho_1-r\le\rho_2-r+2z.
+$$
+
+The first bound uses the cube of $D/Re_0$, which maps onto the cube of $V_{e_0}$. The program does not construct the trace, form $\operatorname{Sym}^3 V_{e_0}$ or compute the rank of (6.2). Proposition 6.2 proves multiplicative duality and Theorem 6.4 proves the cubic surjection.
 
 The two detailed samples overlap. The reconstructions use the cohomology identities in the paper. The computations test finite cases and exact certificates. The proofs for arbitrary shifts use no search cutoff.
 
@@ -69,12 +80,14 @@ For each program the listed invocations produce byte-identical standard output e
 | --- | --- |
 | Core | `d0052dc06f3fc95263c9d287055bac58169b46184528fc3bb47c3c00221e5cbf` |
 | Common degrees | `1465634812e390244e3fd862dba8ba11f62c36529de162f1236dc27f5cc34104` |
-| Two generators | `8de860cb8e4afa12992513b0bfbae17d1207388c1913ec3c20339967efde5a59` |
+| Two generators | `b2888dc025a4695d4eac56922ee62c7e6697dfff340fde9570b398622f274b15` |
 | Cubic duality | `f2066e7f4f1ce433947a6ccd4fbfd5a3e5d23f647887da77745d5bbac7c30ae3` |
 
 | Program | SHA-256 of canonical payload |
 | --- | --- |
-| Two generators | `d896cc63f7432fdf58cfc1727eb2c5032b5fa859a4fee5e1ee6fd389a0752784` |
+| Two generators | `003b243e89531fdb458047e25a7600f76717355ae65ac3ee66136e2208134aae` |
 | Cubic duality | `38ea79d8aeeed85115b85aef4c70a65ab9a7116186a1dca16b2ca232d8cfaa1b` |
 
-There are **277 named negative controls** in total. Each program has syntax-tree counts `0/0/0/0` for assertions, floating-point or complex literals, true division, and disallowed imports or calls, respectively. The two programs with separate modes additionally allow `json` for serialization, `hashlib` for hashing and `sys` for command-line parsing. Explicit exceptions keep the checks active under optimization.
+The four registries of named negative controls contain $51+61+74+91=277$ entries in total. Programs (iii) and (iv) share their first 74 controls, giving **203 distinct registry entries** across the four files.
+
+Each program has syntax-tree counts `0/0/0/0` for assertions, floating-point or complex literals, true division, and disallowed imports or calls, respectively. The two programs with separate modes additionally allow `json` for serialization, `hashlib` for hashing and `sys` for command-line parsing. Explicit exceptions keep the checks active under optimization.
