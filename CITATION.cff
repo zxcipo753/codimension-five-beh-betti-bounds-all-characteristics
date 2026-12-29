@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying preprint when using these results or computations."
-title: "Individual Betti numbers in codimension five"
+title: "Middle Betti numbers in dimension five"
 authors:
   - family-names: Wu
     given-names: Peiwei
@@ -9,12 +9,14 @@ authors:
     given-names: Qian
     email: qianpeng@student.unimelb.edu.au
     orcid: "https://orcid.org/0009-0009-2486-2485"
-version: "2.1.0"
-date-released: "2026-12-13"
+version: "3.0.0"
+date-released: "2026-12-29"
 repository-code: "https://github.com/zxcipo753/codimension-five-beh-betti-bounds-all-characteristics"
 license: CC-BY-4.0
 keywords:
   - Betti numbers
+  - regular local rings
+  - mixed characteristic
   - graded free resolutions
   - syzygy bundles
   - Buchsbaum-Rim complexes
@@ -22,7 +24,7 @@ keywords:
   - almost complete intersections
 preferred-citation:
   type: unpublished
-  title: "Individual Betti numbers in codimension five"
+  title: "Middle Betti numbers in dimension five"
   authors:
     - family-names: Wu
       given-names: Peiwei
@@ -32,5 +34,5 @@ preferred-citation:
       email: qianpeng@student.unimelb.edu.au
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
-  date-released: "2026-12-13"
+  date-released: "2026-12-29"
   url: "https://github.com/zxcipo753/codimension-five-beh-betti-bounds-all-characteristics"
